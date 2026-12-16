@@ -1,0 +1,84 @@
+{
+  "common": {
+    "appName": "IO-LIVE",
+    "appTagline": "資訊環境演習平台",
+    "exerciseBanner": "演習 · 演習 · 演習 — 所有帳號、機構與內容皆為模擬",
+    "signOut": "登出",
+    "language": "語言",
+    "comingSoon": "將於後續階段提供",
+    "role": {
+      "TRAINEE": "受訓學員",
+      "CONTROLLER": "白色小組控制員",
+      "ADMIN": "系統管理員"
+    }
+  },
+  "login": {
+    "title": "登入",
+    "username": "帳號",
+    "password": "密碼",
+    "submit": "登入",
+    "invalid": "帳號或密碼錯誤。"
+  },
+  "trainee": {
+    "title": "聯合資訊小組",
+    "intro": "您是聯合資訊小組的一員。您的任務是透過正確、即時的資訊維護民眾安全，並與媒體互動。",
+    "scenario": "目前想定",
+    "noScenario": "尚未載入想定，請洽白色小組。",
+    "objectives": "訓練目標",
+    "tools": "您的工具",
+    "feed": "社群動態",
+    "feedDesc": "監測資訊環境並以JIC身分發文。",
+    "inbox": "媒體收件匣",
+    "inboxDesc": "以電子郵件回覆記者。",
+    "press": "記者會",
+    "pressDesc": "對AI記者進行簡報並回答提問。"
+  },
+  "control": {
+    "title": "白色小組",
+    "intro": "主導演習：依照主要狀況事件清單（MSEL）發布狀況，並觀察受訓學員。",
+    "scenarios": "想定庫",
+    "open": "開啟",
+    "injects": "{count} 則狀況",
+    "personas": "{count} 個角色",
+    "hours": "{count} 小時",
+    "msel": "主要狀況事件清單（MSEL）",
+    "time": "時間",
+    "serial": "編號",
+    "phase": "階段",
+    "channel": "管道",
+    "from": "來源",
+    "content": "內容",
+    "expected": "預期行動",
+    "notes": "控制員備註",
+    "objectivesCol": "目標",
+    "personasTitle": "角色",
+    "followers": "{count} 位追蹤者",
+    "back": "返回想定庫",
+    "channels": {
+      "FEED": "動態",
+      "EMAIL": "郵件",
+      "PRESS": "記者會",
+      "SITREP": "狀況報告"
+    },
+    "kinds": {
+      "OFFICIAL": "官方",
+      "MEDIA": "媒體",
+      "JOURNALIST": "記者",
+      "CITIZEN": "民眾",
+      "INFLUENCER": "網紅",
+      "NGO": "非政府組織",
+      "RUMOR": "謠言來源",
+      "ADVERSARY": "敵對／詐騙"
+    }
+  },
+  "admin": {
+    "title": "系統管理",
+    "users": "使用者",
+    "username": "帳號",
+    "name": "名稱",
+    "roleCol": "角色",
+    "localeCol": "語言",
+    "scenarios": "想定",
+    "importHint": "在 scenarios/ 資料夾新增或編輯想定包，然後執行 npm run scenario:import。"
+  }
+}

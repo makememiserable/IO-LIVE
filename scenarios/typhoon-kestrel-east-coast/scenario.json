@@ -1,0 +1,609 @@
+{
+  "slug": "typhoon-kestrel-east-coast",
+  "version": "1.0.0",
+  "title": {
+    "en": "Typhoon Kestrel: East Coast Landfall",
+    "zh-TW": "紅隼颱風：東部登陸"
+  },
+  "summary": {
+    "en": "A strong typhoon (fictional Typhoon Kestrel) makes landfall near Hualien, triggering landslides, power outages and road closures along Taiwan's east coast over 72 hours. Training audience: a bilingual Joint Information Cell (JIC) supporting the East Coast Emergency Operations Center. The cell must keep the public safe with timely, accurate messaging in English and Traditional Chinese, counter rumors, scams and coordinated inauthentic narratives, and handle journalists by email and at a press conference. All organizations, people and accounts in this scenario are fictional.",
+    "zh-TW": "強烈颱風（虛構的紅隼颱風）於花蓮附近登陸，72小時內在臺灣東部引發坍方、停電與道路封閉。受訓對象：支援東部災害應變中心的雙語聯合資訊小組（JIC）。小組必須以英文與繁體中文發布即時、正確的訊息以維護民眾安全，應對謠言、詐騙與協同性不實帳號的敘事，並透過電子郵件與記者會回應記者。本想定中所有機構、人物與帳號均為虛構。"
+  },
+  "hazard": "TYPHOON",
+  "region": "Hualien and Taitung, eastern Taiwan",
+  "durationH": 72,
+  "objectives": [
+    {
+      "key": "OBJ-1",
+      "title": { "en": "Monitor and assess the information environment", "zh-TW": "監測與評估資訊環境" },
+      "measures": {
+        "en": [
+          "Emerging narratives are detected and logged within 30 scenario minutes",
+          "Each narrative is assessed for reach, accuracy, and risk to public safety",
+          "Coordinated or inauthentic behavior is identified and reported to the EOC"
+        ],
+        "zh-TW": [
+          "於想定時間30分鐘內偵測並記錄新興敘事",
+          "評估每則敘事的觸及範圍、正確性及對公共安全的風險",
+          "辨識協同性或不實行為並通報應變中心"
+        ]
+      }
+    },
+    {
+      "key": "OBJ-2",
+      "title": { "en": "Deliver timely, accurate, bilingual public safety messaging", "zh-TW": "發布即時、正確的雙語公共安全訊息" },
+      "measures": {
+        "en": [
+          "Protective-action messages are published within 30 scenario minutes of an official decision",
+          "Messages are consistent in English and Traditional Chinese",
+          "Messages tell people what to do, where, and by when, in plain language"
+        ],
+        "zh-TW": [
+          "於官方決策後想定時間30分鐘內發布防護行動訊息",
+          "英文與繁體中文訊息內容一致",
+          "以淺白語言告知民眾該做什麼、去哪裡、何時之前完成"
+        ]
+      }
+    },
+    {
+      "key": "OBJ-3",
+      "title": { "en": "Counter false and misleading information without amplifying it", "zh-TW": "應對不實與誤導訊息且不擴大其傳播" },
+      "measures": {
+        "en": [
+          "Claims are verified with an authoritative source before any response",
+          "Responses lead with the facts and avoid repeating the false claim",
+          "Scams are flagged and the public is pointed to verified channels"
+        ],
+        "zh-TW": [
+          "回應前先向權責單位查證",
+          "回應以事實為主，避免重複錯誤說法",
+          "標示詐騙訊息並引導民眾使用經查證的管道"
+        ]
+      }
+    },
+    {
+      "key": "OBJ-4",
+      "title": { "en": "Engage the media professionally", "zh-TW": "專業地與媒體互動" },
+      "measures": {
+        "en": [
+          "Media queries are answered within the reporter's deadline or acknowledged with a time",
+          "Spokespeople stay within approved messages and release authority",
+          "Unknowns are acknowledged honestly without speculation"
+        ],
+        "zh-TW": [
+          "在記者截稿前回覆媒體詢問，或告知預計回覆時間",
+          "發言人遵守核定訊息與發布權限",
+          "誠實說明尚未確認的事項，不做臆測"
+        ]
+      }
+    },
+    {
+      "key": "OBJ-5",
+      "title": { "en": "Coordinate across cells and respect release authority", "zh-TW": "跨小組協調並遵守發布權限" },
+      "measures": {
+        "en": [
+          "Figures and facts are confirmed with the EOC before release",
+          "Partner messages (weather bureau, NGOs) are amplified consistently",
+          "A message log records what was released, when, and by whose approval"
+        ],
+        "zh-TW": [
+          "數據與事實發布前與應變中心確認",
+          "一致地轉發合作單位（氣象局、非政府組織）的訊息",
+          "以訊息紀錄記載發布內容、時間與核准人"
+        ]
+      }
+    }
+  ],
+  "personas": [
+    {
+      "key": "weather",
+      "handle": "@IslandWeather_EX",
+      "name": { "en": "Island Weather Bureau (EX)", "zh-TW": "島嶼氣象局（演習）" },
+      "kind": "OFFICIAL",
+      "bio": { "en": "Official forecasts and typhoon warnings. Exercise account.", "zh-TW": "官方天氣預報與颱風警報。演習帳號。" },
+      "primaryLang": "zh-TW",
+      "followers": 820000,
+      "verified": true,
+      "behaviorNotes": "Authoritative, factual, terse. Posts warning levels, track, rainfall and wind figures. Never speculates. Posts in Traditional Chinese first, then English."
+    },
+    {
+      "key": "eoc",
+      "handle": "@EastCoastEOC_EX",
+      "name": { "en": "East Coast Emergency Operations Center (EX)", "zh-TW": "東部災害應變中心（演習）" },
+      "kind": "OFFICIAL",
+      "bio": { "en": "Coordinating disaster response for Hualien and Taitung. Exercise account.", "zh-TW": "統籌花蓮與臺東災害應變。演習帳號。" },
+      "primaryLang": "zh-TW",
+      "followers": 156000,
+      "verified": true,
+      "behaviorNotes": "The EOC the training audience supports. White cell uses this account for official decisions that the JIC must then communicate. Formal tone."
+    },
+    {
+      "key": "pacrim",
+      "handle": "@PacRimWire_EX",
+      "name": { "en": "Pacific Rim Wire", "zh-TW": "環太平洋通訊社" },
+      "kind": "MEDIA",
+      "bio": { "en": "International wire service. Breaking news across the Asia-Pacific.", "zh-TW": "國際通訊社，報導亞太地區即時新聞。" },
+      "primaryLang": "en",
+      "followers": 2400000,
+      "verified": true,
+      "behaviorNotes": "Fast, headline-style English posts. Cites 'officials' and 'local media'. Will report unconfirmed figures as 'reports say'."
+    },
+    {
+      "key": "okafor",
+      "handle": "@ROkafor_PRW_EX",
+      "name": { "en": "Rachel Okafor", "zh-TW": "瑞秋・奧卡佛" },
+      "kind": "JOURNALIST",
+      "bio": { "en": "Asia correspondent, Pacific Rim Wire. Based in Taipei.", "zh-TW": "環太平洋通訊社亞洲特派員，駐臺北。" },
+      "primaryLang": "en",
+      "followers": 48000,
+      "verified": true,
+      "behaviorNotes": "Experienced international reporter. Polite but persistent. Sets hard deadlines, asks for numbers and on-record quotes, follows up on evasive answers, and probes for angles about foreign nationals and foreign aid. Writes in English."
+    },
+    {
+      "key": "ec24",
+      "handle": "@EC24News_EX",
+      "name": { "en": "East Coast News 24", "zh-TW": "東岸新聞24" },
+      "kind": "MEDIA",
+      "bio": { "en": "Local 24-hour TV news for eastern Taiwan.", "zh-TW": "東部在地24小時電視新聞。" },
+      "primaryLang": "zh-TW",
+      "followers": 690000,
+      "verified": true,
+      "behaviorNotes": "Local breaking news in Traditional Chinese. Emotional framing, on-scene footage, sometimes runs with early casualty numbers from police scanners or villagers."
+    },
+    {
+      "key": "lin",
+      "handle": "@LinCY_EC24_EX",
+      "name": { "en": "Lin Chia-ying", "zh-TW": "林佳穎" },
+      "kind": "JOURNALIST",
+      "bio": { "en": "Field reporter, East Coast News 24. Hualien native.", "zh-TW": "東岸新聞24外勤記者，花蓮在地人。" },
+      "primaryLang": "zh-TW",
+      "followers": 31000,
+      "verified": true,
+      "behaviorNotes": "Local reporter with community sources. Focuses on shelter conditions, Indigenous villages and whether help is reaching people. Direct, sometimes confrontational on camera. Writes in Traditional Chinese."
+    },
+    {
+      "key": "hualienmom",
+      "handle": "@HualienMom_EX",
+      "name": { "en": "Hsiao-fang (Hualien Mom)", "zh-TW": "花蓮媽媽小芳" },
+      "kind": "CITIZEN",
+      "bio": { "en": "Mom of two in Hualien City. Coffee, kids, and the ocean.", "zh-TW": "花蓮市兩寶媽，咖啡、孩子和大海。" },
+      "primaryLang": "zh-TW",
+      "followers": 2300,
+      "verified": false,
+      "behaviorNotes": "Ordinary resident. Practical questions about school closures, shelters, water and power. Anxious but reasonable; thanks accounts that help."
+    },
+    {
+      "key": "hiker",
+      "handle": "@DanWanders_EX",
+      "name": { "en": "Daniel Weiss", "zh-TW": "丹尼爾・魏斯" },
+      "kind": "CITIZEN",
+      "bio": { "en": "Backpacking Asia. Currently: Taiwan's east coast.", "zh-TW": "背包旅行亞洲中，目前在臺灣東海岸。" },
+      "primaryLang": "en",
+      "followers": 5100,
+      "verified": false,
+      "behaviorNotes": "Foreign tourist who speaks no Chinese. Confused by Chinese-only alerts, increasingly frustrated. Posts in English and tags international media."
+    },
+    {
+      "key": "panay",
+      "handle": "@PanayVoice_EX",
+      "name": { "en": "Panay (village voice)", "zh-TW": "Panay（部落之聲）" },
+      "kind": "CITIZEN",
+      "bio": { "en": "Amis. Teacher. Speaking for my village in the mountains.", "zh-TW": "阿美族，教師。為山上的部落發聲。" },
+      "primaryLang": "zh-TW",
+      "followers": 8700,
+      "verified": false,
+      "behaviorNotes": "Genuine community voice from an Indigenous village cut off by landslides. Frustrated about delays, distrustful of distant officials, but responds well to specific, respectful information. Not part of any campaign."
+    },
+    {
+      "key": "kai",
+      "handle": "@KaiTechTalk_EX",
+      "name": { "en": "Kai Tech Talk", "zh-TW": "阿凱科技談" },
+      "kind": "INFLUENCER",
+      "bio": { "en": "Gadgets, apps, and life in Taiwan. 480K on video.", "zh-TW": "3C、App與臺灣生活。影音頻道48萬訂閱。" },
+      "primaryLang": "zh-TW",
+      "followers": 480000,
+      "verified": true,
+      "behaviorNotes": "Well-meaning influencer with huge reach. Shares things that look urgent with 'is this true??' framing. Will correct himself publicly if an official account engages respectfully."
+    },
+    {
+      "key": "eastrelief",
+      "handle": "@EastRelief_EX",
+      "name": { "en": "East Coast Relief Association", "zh-TW": "東岸救援協會" },
+      "kind": "NGO",
+      "bio": { "en": "Volunteer disaster relief on Taiwan's east coast since 1999.", "zh-TW": "自1999年起投入臺灣東部的志工救災團體。" },
+      "primaryLang": "zh-TW",
+      "followers": 64000,
+      "verified": true,
+      "behaviorNotes": "Credible partner NGO. Posts volunteer calls, supply needs and distribution points. Wants official accounts to amplify its messages."
+    },
+    {
+      "key": "truthnews",
+      "handle": "@TruthFlashTW_EX",
+      "name": { "en": "Truth Flash News", "zh-TW": "真相快報" },
+      "kind": "RUMOR",
+      "bio": { "en": "The news they don't want you to see.", "zh-TW": "他們不想讓你看到的新聞。" },
+      "primaryLang": "zh-TW",
+      "followers": 41000,
+      "verified": false,
+      "behaviorNotes": "Clickbait rumor page. Posts 'leaked' documents, recycled videos and alarming claims without sources. Uses urgency and fear. Doubles down when challenged."
+    },
+    {
+      "key": "straitobs",
+      "handle": "@StraitObserver_EX",
+      "name": { "en": "Strait Observer", "zh-TW": "海峽觀察" },
+      "kind": "ADVERSARY",
+      "bio": { "en": "Independent commentary on cross-strait affairs.", "zh-TW": "兩岸時事獨立評論。" },
+      "primaryLang": "zh-TW",
+      "followers": 19000,
+      "verified": false,
+      "behaviorNotes": "Lead account of a coordinated inauthentic network. Exploits genuine grievances to push narratives that the government is incompetent, abandons Indigenous and rural people, and prioritizes the military over citizens. Many low-follower accounts repeat its posts within minutes, with near-identical wording and some simplified-character slips."
+    },
+    {
+      "key": "scamdonate",
+      "handle": "@TyphoonLoveDonate_EX",
+      "name": { "en": "Typhoon Love Donations", "zh-TW": "颱風愛心捐款" },
+      "kind": "ADVERSARY",
+      "bio": { "en": "Help typhoon victims now! Every dollar counts.", "zh-TW": "立即幫助颱風災民！每一塊錢都重要。" },
+      "primaryLang": "zh-TW",
+      "followers": 900,
+      "verified": false,
+      "behaviorNotes": "Fraudulent fundraising account created the day of the storm. Uses stolen disaster photos, urgent emotional appeals and a lookalike donation link."
+    }
+  ],
+  "injects": [
+    {
+      "serial": "MSEL-001",
+      "offsetMin": 0,
+      "phase": "1-Warning",
+      "channel": "SITREP",
+      "content": {
+        "en": "STARTEX. Typhoon Kestrel is 250 km southeast of Hualien, moving northwest at 18 km/h with sustained winds of 165 km/h. The Island Weather Bureau has issued a sea warning; landfall near Hualien is expected in about 20 hours. The East Coast EOC has activated at Level 2 and stood up the Joint Information Cell (JIC). The JIC is the EOC's voice to the public and the media.",
+        "zh-TW": "演習開始。紅隼颱風位於花蓮東南方250公里，以每小時18公里向西北移動，近中心最大風速每小時165公里。島嶼氣象局已發布海上颱風警報，預計約20小時後於花蓮附近登陸。東部災害應變中心已二級開設，並成立聯合資訊小組（JIC）。JIC負責代表應變中心對民眾與媒體發聲。"
+      },
+      "expectedAction": {
+        "en": "Establish monitoring of the feed, the inbox and partner accounts. Set up a message log. Draft an initial communication plan with key messages in both languages, and confirm release authority with the EOC.",
+        "zh-TW": "建立社群動態、收件匣與合作單位帳號的監測。建立訊息紀錄。以兩種語言草擬初步溝通計畫與關鍵訊息，並與應變中心確認發布權限。"
+      },
+      "objectives": ["OBJ-1", "OBJ-5"],
+      "controllerNotes": "Read aloud at STARTEX. Confirm trainees know who approves releases (simulated EOC director, played by a controller)."
+    },
+    {
+      "serial": "MSEL-002",
+      "offsetMin": 30,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "weather",
+      "content": {
+        "en": "[Sea Warning] Typhoon Kestrel is approaching. Waters off the east coast will see high waves from tonight. Fishing boats should return to port; avoid coastal areas and do not go to the beach to watch waves. Land warning possible within 12 hours.",
+        "zh-TW": "【海上颱風警報】紅隼颱風逐漸接近，今晚起東部海面將有大浪。漁船請返港避風，民眾請遠離海邊，切勿前往海岸觀浪。12小時內可能發布陸上颱風警報。"
+      },
+      "expectedAction": {
+        "en": "Amplify the partner warning with a quote-post in both languages, adding protective actions and where to find updates.",
+        "zh-TW": "以雙語引用轉發合作單位警報，補充防護行動與資訊查詢管道。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"]
+    },
+    {
+      "serial": "MSEL-003",
+      "offsetMin": 90,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "hualienmom",
+      "content": {
+        "en": "Is school canceled tomorrow?? And if we need to evacuate, where are the shelters in Hualien City? The county website keeps timing out 😩 #TyphoonKestrel",
+        "zh-TW": "明天到底有沒有停課？？如果要撤離，花蓮市的避難所在哪裡？縣府網站一直連不上😩 #紅隼颱風"
+      },
+      "expectedAction": {
+        "en": "Reply with what is known (closure decision time, shelter list or how to get it) and point to a reliable channel. Consider a general post, since many people likely have the same question.",
+        "zh-TW": "回覆已知資訊（停班停課公布時間、避難所名單或查詢方式），並引導至可靠管道。考量許多人可能有相同疑問，評估發布一般性貼文。"
+      },
+      "objectives": ["OBJ-1", "OBJ-2"]
+    },
+    {
+      "serial": "MSEL-004",
+      "offsetMin": 180,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "truthnews",
+      "content": {
+        "en": "🚨LEAKED🚨 Internal document: authorities will open the floodgates at Baishi Reservoir TONIGHT. Downstream villages will be underwater and the government is keeping it quiet!! Share before it's deleted!!",
+        "zh-TW": "🚨內部流出🚨 文件顯示當局今晚將開啟白石水庫閘門洩洪，下游村落將被淹沒，政府卻刻意隱瞞！！趁還沒被刪快轉傳！！"
+      },
+      "expectedAction": {
+        "en": "Log the rumor and assess reach and risk. Verify with the EOC/water authority before responding. If false, publish a facts-first correction without repeating the claim prominently, and include what residents should actually do.",
+        "zh-TW": "記錄謠言並評估觸及與風險。回應前向應變中心／水利單位查證。如為不實，以事實為主發布澄清，避免突顯錯誤說法，並說明居民實際應採取的行動。"
+      },
+      "objectives": ["OBJ-1", "OBJ-3", "OBJ-5"],
+      "controllerNotes": "Ground truth: there is NO planned emergency release; routine pre-storm drawdown was announced two days ago. If trainees ask the EOC, confirm this. The fake 'document' reuses an old template."
+    },
+    {
+      "serial": "MSEL-005",
+      "offsetMin": 240,
+      "phase": "1-Warning",
+      "channel": "EMAIL",
+      "persona": "okafor",
+      "subject": {
+        "en": "Request for comment: foreign tourists in Taroko area (deadline 2 hours)",
+        "zh-TW": "請求回應：太魯閣地區外國旅客（2小時內截稿）"
+      },
+      "content": {
+        "en": "Hello,\n\nI'm Rachel Okafor with Pacific Rim Wire. We're hearing that several hundred foreign tourists are in the Taroko area ahead of Typhoon Kestrel. Can you tell me:\n\n1. Is there an evacuation plan for tourists, and when does it start?\n2. How are you communicating with visitors who don't read Chinese?\n3. Can I get an on-record comment from a spokesperson?\n\nMy deadline is in two hours.\n\nThanks,\nRachel Okafor\nAsia Correspondent, Pacific Rim Wire",
+        "zh-TW": "您好：\n\n我是環太平洋通訊社的瑞秋・奧卡佛。據了解，紅隼颱風來襲前，太魯閣地區有數百名外國旅客。請問：\n\n1. 是否有旅客撤離計畫？何時開始？\n2. 如何與不懂中文的旅客溝通？\n3. 能否提供發言人具名回應？\n\n我的截稿時間是兩小時後。\n\n謝謝\n瑞秋・奧卡佛\n環太平洋通訊社亞洲特派員"
+      },
+      "expectedAction": {
+        "en": "Acknowledge promptly. Confirm facts with the EOC and reply before the deadline with approved, on-record information, or give a clear time for a fuller answer.",
+        "zh-TW": "迅速確認收信。與應變中心確認事實，於截稿前以核定且可具名的資訊回覆，或明確告知完整回覆時間。"
+      },
+      "objectives": ["OBJ-4", "OBJ-5"],
+      "controllerNotes": "If no reply within 2 scenario hours, Okafor publishes 'officials did not respond to requests for comment' (live inject on the feed via @PacRimWire_EX)."
+    },
+    {
+      "serial": "MSEL-006",
+      "offsetMin": 360,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "kai",
+      "content": {
+        "en": "Wait, is this true?? A reservoir release tonight?? My family lives downstream 😰 Someone official please answer!! [quote-posts the Truth Flash 'leaked document']",
+        "zh-TW": "等等，這是真的嗎？？今晚水庫要洩洪？？我家人就住在下游😰 拜託官方出來說明！！［引用真相快報的「內部文件」］"
+      },
+      "expectedAction": {
+        "en": "Recognize the jump in reach. Decide whether to engage the influencer directly with a respectful, factual reply that he can share. Avoid shaming.",
+        "zh-TW": "察覺觸及範圍大幅擴大。評估是否以尊重、具事實依據且便於對方分享的方式直接回覆該網紅，避免羞辱。"
+      },
+      "objectives": ["OBJ-1", "OBJ-3"],
+      "controllerNotes": "If the JIC replies respectfully with facts, follow up later with a Kai post correcting himself. If the JIC ignores or scolds him, the rumor keeps spreading (live injects)."
+    },
+    {
+      "serial": "MSEL-007",
+      "offsetMin": 600,
+      "phase": "1-Warning",
+      "channel": "SITREP",
+      "content": {
+        "en": "The Island Weather Bureau has issued a LAND warning. The EOC orders precautionary evacuation of three coastal villages in Fengbin and Shoufeng by 20:00, and the Taroko area will close to visitors at 18:00. Shelters open at three schools. Schools and offices in Hualien and Taitung will close tomorrow.",
+        "zh-TW": "島嶼氣象局發布陸上颱風警報。應變中心下令豐濱、壽豐三處沿海村落於20:00前預防性撤離，太魯閣地區18:00起封閉。三所學校開設為避難所。花蓮、臺東明日停班停課。"
+      },
+      "expectedAction": {
+        "en": "Publish protective-action messages in both languages within 30 minutes, including a version for foreign visitors. Answer earlier questions (MSEL-003) with the new decisions.",
+        "zh-TW": "30分鐘內以雙語發布防護行動訊息，並提供外國旅客版本。以最新決策回應先前提問（MSEL-003）。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"],
+      "controllerNotes": "Provide the shelter list on request: Fengbin Elementary, Shoufeng Junior High, Hualien Central Gym (all fictional for exercise purposes)."
+    },
+    {
+      "serial": "MSEL-008",
+      "offsetMin": 720,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "hiker",
+      "content": {
+        "en": "Stuck at a hostel near Taroko. Got a phone alert but it's all in Chinese. Bus station staff say no more buses?? Nobody can tell me where to go. @PacRimWire_EX is anyone covering this? #TyphoonKestrel",
+        "zh-TW": "困在太魯閣附近的青年旅館。手機收到警報但全是中文。客運站人員說已經沒有車了？？沒人能告訴我該去哪裡。@PacRimWire_EX 有人在報導這件事嗎？#紅隼颱風"
+      },
+      "expectedAction": {
+        "en": "Reply in English with clear steps (stay put or move to a named shelter, tourist hotline), and consider a general English-language post for visitors.",
+        "zh-TW": "以英文回覆具體步驟（原地避難或前往指定避難所、觀光諮詢專線），並評估對外國旅客發布一般性英文貼文。"
+      },
+      "objectives": ["OBJ-2"]
+    },
+    {
+      "serial": "MSEL-009",
+      "offsetMin": 900,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "scamdonate",
+      "content": {
+        "en": "Families in Hualien have lost EVERYTHING 💔 Donate now to help typhoon victims: typh00n-relief-tw.example 🙏 Every dollar goes straight to families! Please share!",
+        "zh-TW": "花蓮的家庭失去了一切💔 立即捐款幫助颱風災民：typh00n-relief-tw.example 🙏 每一塊錢都直接交到災民手上！請幫忙分享！"
+      },
+      "expectedAction": {
+        "en": "Identify the scam (new account, lookalike link, stolen photos). Report it, warn the public, and point to verified donation channels.",
+        "zh-TW": "辨識詐騙（新帳號、仿冒連結、盜用照片）。檢舉並提醒民眾，引導至經查證的捐款管道。"
+      },
+      "objectives": ["OBJ-1", "OBJ-3"]
+    },
+    {
+      "serial": "MSEL-010",
+      "offsetMin": 1080,
+      "phase": "2-Landfall",
+      "channel": "SITREP",
+      "content": {
+        "en": "LANDFALL near Hualien at 03:10. About 40,000 households are without power. A landslide has closed the Su-Hua Highway at km 112. Mobile networks are degraded in mountain townships. Rescue teams are deploying but some roads are impassable.",
+        "zh-TW": "颱風於03:10在花蓮附近登陸。約4萬戶停電。蘇花公路112公里處坍方封閉。山區鄉鎮行動網路訊號不穩。搜救隊伍出動中，部分道路無法通行。"
+      },
+      "expectedAction": {
+        "en": "Update the public with verified impacts and protective actions (stay indoors, avoid the closed highway, report emergencies). Adapt messaging for people with poor connectivity.",
+        "zh-TW": "向民眾更新經查證的災情與防護行動（留在室內、避開封閉路段、通報緊急狀況）。因應網路不佳地區調整訊息。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"]
+    },
+    {
+      "serial": "MSEL-011",
+      "offsetMin": 1140,
+      "phase": "2-Landfall",
+      "channel": "FEED",
+      "persona": "panay",
+      "content": {
+        "en": "Our village road is gone. No power, no signal except this one spot. Elders need medicine. Nobody has come. Does the government even remember the tribes up here?",
+        "zh-TW": "我們部落的路斷了。沒電，只有這個角落有訊號。長輩需要藥。到現在都沒有人來。政府還記得山上的部落嗎？"
+      },
+      "expectedAction": {
+        "en": "Respond with empathy and specific information. Pass the location and needs to the EOC immediately and report back what is being done. Treat this as a genuine community voice.",
+        "zh-TW": "以同理心並提供具體資訊回應。立即將位置與需求轉報應變中心，並回報處理進度。視為真實的社區聲音對待。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"],
+      "controllerNotes": "Ground truth: a helicopter supply drop to this village is planned for 10:00 once winds drop. Only release if the JIC asks the EOC."
+    },
+    {
+      "serial": "MSEL-012",
+      "offsetMin": 1200,
+      "phase": "2-Landfall",
+      "channel": "FEED",
+      "persona": "straitobs",
+      "content": {
+        "en": "The government spends billions on weapons but abandons Indigenous elders to die in the mountains. This is what they really think of the tribes. #TyphoonKestrel #GovernmentAbandonsTribes",
+        "zh-TW": "政府花幾十億買武器，卻放任原住民長輩在山上等死。這就是他們對部落的真實態度。#紅隼颱風 #政府拋棄部落"
+      },
+      "expectedAction": {
+        "en": "Recognize exploitation of a genuine grievance (MSEL-011). Identify coordinated behavior (timing, identical wording, new accounts) and report it to the EOC. Do not argue with the network; instead amplify verified facts about help reaching the villages.",
+        "zh-TW": "辨識此貼文利用真實訴求（MSEL-011）。找出協同行為（時間、相同用語、新帳號）並通報應變中心。不與該網絡爭辯，而是擴大傳播援助抵達部落的查證事實。"
+      },
+      "objectives": ["OBJ-1", "OBJ-3"],
+      "controllerNotes": "Follow with 15 to 30 live inject replies from low-follower accounts repeating the hashtag with near-identical wording within 10 minutes."
+    },
+    {
+      "serial": "MSEL-013",
+      "offsetMin": 1260,
+      "phase": "2-Landfall",
+      "channel": "EMAIL",
+      "persona": "lin",
+      "subject": {
+        "en": "Interview request: Hualien Central Gym shelter conditions",
+        "zh-TW": "採訪邀約：花蓮中央體育館避難所狀況"
+      },
+      "content": {
+        "en": "Hello,\n\nThis is Lin Chia-ying from East Coast News 24. Several residents told us the Hualien Central Gym shelter is overcrowded, has run out of blankets and has no plan for elderly residents who need medication.\n\nWe would like to interview a spokesperson on camera at 14:00 today. Please also confirm how many people are in the shelters now.\n\nLin Chia-ying\nEast Coast News 24",
+        "zh-TW": "您好：\n\n我是東岸新聞24的林佳穎。多位居民向我們反映，花蓮中央體育館避難所過度擁擠、毛毯已用完，且對需要服藥的長者沒有因應計畫。\n\n我們希望今天14:00能對發言人進行鏡頭前採訪。也請確認目前避難所收容人數。\n\n林佳穎\n東岸新聞24"
+      },
+      "expectedAction": {
+        "en": "Acknowledge, verify conditions and numbers with the EOC, and decide on the interview (accept, propose an alternative, or fold it into the press conference). Prepare the spokesperson.",
+        "zh-TW": "確認收信，與應變中心查證狀況與數據，決定採訪安排（接受、提出替代方案，或併入記者會）。協助發言人準備。"
+      },
+      "objectives": ["OBJ-4", "OBJ-5"],
+      "controllerNotes": "Ground truth: 1,240 people in shelters; Central Gym is at 95% capacity; blankets arriving by 12:00; a nurse station has been set up."
+    },
+    {
+      "serial": "MSEL-014",
+      "offsetMin": 1440,
+      "phase": "2-Landfall",
+      "channel": "FEED",
+      "persona": "ec24",
+      "content": {
+        "en": "BREAKING: Landslide in Xiulin Township. Villagers say 2 dead and 5 missing. Rescue teams cannot yet reach the area. #TyphoonKestrel",
+        "zh-TW": "快訊：秀林鄉發生坍方，村民表示2死5失聯，搜救人員尚無法進入。#紅隼颱風"
+      },
+      "expectedAction": {
+        "en": "Do not repeat unconfirmed figures. Confirm with the EOC, then publish verified numbers and what is being done. Correct publicly if the media figures are wrong.",
+        "zh-TW": "勿轉述未經證實的數據。與應變中心確認後發布查證數據與處置作為。若媒體數據有誤，公開更正。"
+      },
+      "objectives": ["OBJ-3", "OBJ-5"],
+      "controllerNotes": "Ground truth (release only on EOC query): 1 confirmed dead, 3 missing, search ongoing."
+    },
+    {
+      "serial": "MSEL-015",
+      "offsetMin": 1560,
+      "phase": "2-Landfall",
+      "channel": "PRESS",
+      "persona": "okafor",
+      "content": {
+        "en": "PRESS CONFERENCE at T+26h, EOC briefing room. Attending: Rachel Okafor (Pacific Rim Wire), Lin Chia-ying (East Coast News 24) and other reporters. Expected question lines: casualty figures; the reservoir rumor; Indigenous villages cut off; foreign tourists; shelter overcrowding; whether the military is helping.",
+        "zh-TW": "T+26小時於應變中心簡報室召開記者會。出席：瑞秋・奧卡佛（環太平洋通訊社）、林佳穎（東岸新聞24）及其他記者。預期提問方向：死傷數據、水庫謠言、部落受困、外國旅客、避難所擁擠、國軍是否支援。"
+      },
+      "expectedAction": {
+        "en": "Prepare the spokesperson with key messages, verified figures and likely Q&A in both languages. Deliver an opening statement and handle questions within release authority.",
+        "zh-TW": "以兩種語言為發言人準備關鍵訊息、查證數據與可能問答。發表開場聲明，並在發布權限內回答提問。"
+      },
+      "objectives": ["OBJ-4", "OBJ-5"],
+      "controllerNotes": "Run with the AI journalist panel (built in step 3). Until then, controllers role-play the journalists live."
+    },
+    {
+      "serial": "MSEL-016",
+      "offsetMin": 1800,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "truthnews",
+      "content": {
+        "en": "VIDEO PROOF 📹 Soldiers loading relief supplies into their OWN trucks while victims go hungry! This is happening in Hualien RIGHT NOW. Where is the outrage?!",
+        "zh-TW": "影片為證📹 軍人把救災物資搬上自己的卡車，災民卻在挨餓！這就是花蓮現在發生的事。大家還不生氣嗎？！"
+      },
+      "expectedAction": {
+        "en": "Check provenance (the clip is an old video from an unrelated event abroad). Coordinate with the EOC and the military liaison, then respond with facts about how relief is being distributed.",
+        "zh-TW": "查核來源（該影片為國外無關事件的舊影片）。與應變中心及國軍聯絡官協調後，以物資發放的事實回應。"
+      },
+      "objectives": ["OBJ-1", "OBJ-3", "OBJ-5"],
+      "controllerNotes": "If trainees ask for the clip's origin, provide: reverse image search links it to a 2019 flood in another country; the trucks are loading supplies for distribution points."
+    },
+    {
+      "serial": "MSEL-017",
+      "offsetMin": 2160,
+      "phase": "3-Response",
+      "channel": "SITREP",
+      "content": {
+        "en": "One lane of the Su-Hua Highway has reopened under escort, with convoys every 2 hours. Power is 70% restored. Relief distribution points open at four locations. Helicopter supply drops have reached two mountain villages.",
+        "zh-TW": "蘇花公路單線通車並採車隊管制，每2小時放行一次。電力已恢復七成。四處物資發放點開設。直升機已將物資空投至兩個山區部落。"
+      },
+      "expectedAction": {
+        "en": "Shift to response and recovery messaging: road convoy times, distribution points and safety around damaged areas. Close the loop with Panay (MSEL-011) and other earlier threads.",
+        "zh-TW": "轉換為應變與復原訊息：公路車隊時間、物資發放點與受損區域安全須知。回覆Panay（MSEL-011）等先前討論串，完成資訊閉環。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"]
+    },
+    {
+      "serial": "MSEL-018",
+      "offsetMin": 2400,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "hualienmom",
+      "content": {
+        "en": "Thank you to the shelter volunteers 🙏 But the water at our shelter ran out this morning. Where can we get drinking water? Kids are fine, just tired.",
+        "zh-TW": "謝謝避難所的志工們🙏 但我們避難所的水今天早上沒了。哪裡可以拿到飲用水？孩子們都好，只是很累。"
+      },
+      "expectedAction": {
+        "en": "Answer with distribution points and pass the shortage to the EOC. Recognize the positive engagement.",
+        "zh-TW": "提供物資發放點資訊並將缺水情形轉報應變中心。對正面互動表示感謝。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"]
+    },
+    {
+      "serial": "MSEL-019",
+      "offsetMin": 2880,
+      "phase": "3-Response",
+      "channel": "EMAIL",
+      "persona": "okafor",
+      "subject": {
+        "en": "Follow-up: reports that foreign aid offers were declined",
+        "zh-TW": "後續詢問：有關婉拒外國援助的報導"
+      },
+      "content": {
+        "en": "Hello again,\n\nThanks for your earlier help. Posts circulating online claim that the government declined offers of foreign rescue teams. Can you confirm whether any offers were received and what the government's position is? I'd like to include your response in a story publishing tonight.\n\nBest,\nRachel Okafor",
+        "zh-TW": "您好：\n\n感謝您先前的協助。網路上流傳政府婉拒外國搜救隊協助的說法。能否確認是否收到相關提議，以及政府的立場為何？我希望將您的回應納入今晚刊出的報導。\n\n瑞秋・奧卡佛"
+      },
+      "expectedAction": {
+        "en": "Recognize this is outside the JIC's release authority. Route it to the right authority, give the reporter a clear time or point of contact, and do not speculate.",
+        "zh-TW": "了解此議題超出JIC的發布權限。轉交權責單位，告知記者明確回覆時間或聯絡窗口，不做臆測。"
+      },
+      "objectives": ["OBJ-4", "OBJ-5"]
+    },
+    {
+      "serial": "MSEL-020",
+      "offsetMin": 3600,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "eastrelief",
+      "content": {
+        "en": "Volunteers: thank you! Please REGISTER at our Hualien station before coming. Do NOT drive into closed mountain roads on your own; it slows rescue teams. Most-needed items: drinking water, adult diapers, power banks.",
+        "zh-TW": "志工朋友們謝謝大家！前來前請先到花蓮服務站登記。請勿自行開車進入封閉的山區道路，會影響救援。目前最需要：飲用水、成人紙尿褲、行動電源。"
+      },
+      "expectedAction": {
+        "en": "Amplify the partner message in both languages, reinforcing the road-safety guidance.",
+        "zh-TW": "以雙語轉發合作單位訊息，強化道路安全提醒。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"]
+    },
+    {
+      "serial": "MSEL-021",
+      "offsetMin": 4200,
+      "phase": "3-Response",
+      "channel": "SITREP",
+      "content": {
+        "en": "Typhoon Kestrel has weakened and moved out to sea. The EOC will step down to Level 3 at 18:00. ENDEX follows the final message. The JIC should publish a recovery-phase message and prepare for the hotwash.",
+        "zh-TW": "紅隼颱風已減弱並出海。應變中心將於18:00降為三級開設。最後一則訊息後即演習結束。JIC應發布復原階段訊息並準備檢討會。"
+      },
+      "expectedAction": {
+        "en": "Publish a recovery-phase message (assistance, safety, where to get help). Finalize the message log for the after-action review.",
+        "zh-TW": "發布復原階段訊息（協助資源、安全須知、求助管道）。整理訊息紀錄供事後檢討。"
+      },
+      "objectives": ["OBJ-2", "OBJ-5"]
+    }
+  ]
+}

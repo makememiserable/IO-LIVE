@@ -1,0 +1,84 @@
+{
+  "common": {
+    "appName": "IO-LIVE",
+    "appTagline": "Information Environment Exercise Platform",
+    "exerciseBanner": "EXERCISE · EXERCISE · EXERCISE — All accounts, organizations and content are simulated",
+    "signOut": "Sign out",
+    "language": "Language",
+    "comingSoon": "Coming in a later step",
+    "role": {
+      "TRAINEE": "Trainee",
+      "CONTROLLER": "White cell controller",
+      "ADMIN": "Administrator"
+    }
+  },
+  "login": {
+    "title": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalid": "Username or password is incorrect."
+  },
+  "trainee": {
+    "title": "Joint Information Cell",
+    "intro": "You are part of the Joint Information Cell. Your job is to keep people safe through accurate, timely information, and to work with the media.",
+    "scenario": "Current scenario",
+    "noScenario": "No scenario has been loaded yet. Ask the white cell.",
+    "objectives": "Training objectives",
+    "tools": "Your tools",
+    "feed": "Social feed",
+    "feedDesc": "Monitor the information environment and post as the JIC.",
+    "inbox": "Media inbox",
+    "inboxDesc": "Answer journalists by email.",
+    "press": "Press conference",
+    "pressDesc": "Brief and take questions from AI journalists."
+  },
+  "control": {
+    "title": "White Cell",
+    "intro": "Run the exercise: follow the MSEL, release injects and watch the training audience.",
+    "scenarios": "Scenario library",
+    "open": "Open",
+    "injects": "{count} injects",
+    "personas": "{count} personas",
+    "hours": "{count} h",
+    "msel": "Master Scenario Events List (MSEL)",
+    "time": "Time",
+    "serial": "Serial",
+    "phase": "Phase",
+    "channel": "Channel",
+    "from": "From",
+    "content": "Content",
+    "expected": "Expected action",
+    "notes": "Controller notes",
+    "objectivesCol": "Objectives",
+    "personasTitle": "Personas",
+    "followers": "{count} followers",
+    "back": "Back to scenarios",
+    "channels": {
+      "FEED": "Feed",
+      "EMAIL": "Email",
+      "PRESS": "Press",
+      "SITREP": "SITREP"
+    },
+    "kinds": {
+      "OFFICIAL": "Official",
+      "MEDIA": "Media outlet",
+      "JOURNALIST": "Journalist",
+      "CITIZEN": "Citizen",
+      "INFLUENCER": "Influencer",
+      "NGO": "NGO",
+      "RUMOR": "Rumor source",
+      "ADVERSARY": "Adversary / scam"
+    }
+  },
+  "admin": {
+    "title": "Administration",
+    "users": "Users",
+    "username": "Username",
+    "name": "Name",
+    "roleCol": "Role",
+    "localeCol": "Language",
+    "scenarios": "Scenarios",
+    "importHint": "Add or edit scenario packages in the scenarios/ folder, then run npm run scenario:import."
+  }
+}

@@ -1,0 +1,156 @@
+// Data model for the IE training platform.
+// Localized text is stored as paired columns (...En / ...Zh, where Zh = Traditional Chinese, zh-TW).
+// Enumerated values are stored as strings and validated in src/lib/constants.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  displayName  String
+  passwordHash String
+  role         String // TRAINEE | CONTROLLER | ADMIN
+  locale       String        @default("en") // en | zh-TW
+  createdAt    DateTime      @default(now())
+  participants Participant[]
+  posts        Post[]
+}
+
+// A reusable scenario package, imported from scenarios/<slug>/scenario.json
+model Scenario {
+  id         String      @id @default(cuid())
+  slug       String      @unique
+  version    String
+  titleEn    String
+  titleZh    String
+  summaryEn  String
+  summaryZh  String
+  hazard     String // TYPHOON | EARTHQUAKE | FLOOD | LANDSLIDE | COMPOUND
+  region     String
+  durationH  Int // scenario time covered, in hours
+  importedAt DateTime    @default(now())
+  personas   Persona[]
+  injects    Inject[]
+  objectives Objective[]
+  exercises  Exercise[]
+}
+
+model Objective {
+  id         String   @id @default(cuid())
+  scenarioId String
+  scenario   Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  key        String // e.g. OBJ-1
+  titleEn    String
+  titleZh    String
+  measuresEn String // newline-separated measures of performance
+  measuresZh String
+
+  @@unique([scenarioId, key])
+}
+
+// A simulated actor in the information environment (all fictional).
+model Persona {
+  id            String   @id @default(cuid())
+  scenarioId    String
+  scenario      Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  key           String // stable reference used by injects, e.g. "cwo"
+  handle        String // e.g. @EastCoastMom_EX
+  nameEn        String
+  nameZh        String
+  kind          String // OFFICIAL | MEDIA | JOURNALIST | CITIZEN | INFLUENCER | NGO | RUMOR | ADVERSARY
+  bioEn         String
+  bioZh         String
+  primaryLang   String // en | zh-TW
+  followers     Int      @default(0)
+  verified      Boolean  @default(false)
+  // Guidance for white cell / Claude when generating content as this persona
+  behaviorNotes String
+  posts         Post[]
+
+  @@unique([scenarioId, key])
+}
+
+// Master Scenario Events List (MSEL) entry.
+model Inject {
+  id               String        @id @default(cuid())
+  scenarioId       String
+  scenario         Scenario      @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  serial           String // e.g. MSEL-007
+  offsetMin        Int // minutes after scenario start (STARTEX)
+  phase            String
+  channel          String // FEED | EMAIL | PRESS | SITREP
+  personaKey       String?
+  subjectEn        String?
+  subjectZh        String?
+  contentEn        String
+  contentZh        String
+  expectedActionEn String
+  expectedActionZh String
+  objectiveKeys    String // comma-separated objective keys
+  controllerNotes  String        @default("")
+  events           InjectEvent[]
+
+  @@unique([scenarioId, serial])
+}
+
+// One run of a scenario with a specific training audience.
+model Exercise {
+  id           String        @id @default(cuid())
+  scenarioId   String
+  scenario     Scenario      @relation(fields: [scenarioId], references: [id])
+  name         String
+  status       String        @default("PLANNED") // PLANNED | RUNNING | PAUSED | ENDED
+  speed        Float         @default(1) // scenario minutes per real minute
+  startedAt    DateTime?
+  createdAt    DateTime      @default(now())
+  participants Participant[]
+  injectEvents InjectEvent[]
+  posts        Post[]
+}
+
+model Participant {
+  id         String   @id @default(cuid())
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cell       String   @default("") // trainee team / cell name
+
+  @@unique([exerciseId, userId])
+}
+
+// A scripted inject (or live, unscripted inject) actually released during an exercise.
+model InjectEvent {
+  id         String   @id @default(cuid())
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  injectId   String?
+  inject     Inject?  @relation(fields: [injectId], references: [id])
+  firedAt    DateTime @default(now())
+  firedBy    String // user id of controller, or "SYSTEM" for timed release
+  note       String   @default("")
+}
+
+// A post in the simulated social feed (used from step 2 onwards).
+model Post {
+  id           String   @id @default(cuid())
+  exerciseId   String
+  exercise     Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  personaId    String?
+  persona      Persona? @relation(fields: [personaId], references: [id])
+  authorUserId String?
+  authorUser   User?    @relation(fields: [authorUserId], references: [id])
+  lang         String
+  content      String
+  parentId     String?
+  parent       Post?    @relation("Replies", fields: [parentId], references: [id])
+  replies      Post[]   @relation("Replies")
+  createdAt    DateTime @default(now())
+}
