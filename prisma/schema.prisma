@@ -21,6 +21,7 @@ model User {
   createdAt    DateTime      @default(now())
   participants Participant[]
   posts        Post[]
+  likes        PostLike[]
 }
 
 // A reusable scenario package, imported from scenarios/<slug>/scenario.json
@@ -109,6 +110,15 @@ model Exercise {
   status       String        @default("PLANNED") // PLANNED | RUNNING | PAUSED | ENDED
   speed        Float         @default(1) // scenario minutes per real minute
   startedAt    DateTime?
+  // Exercise clock: scenario minutes banked before the current running segment,
+  // plus (now - runningSince) * speed while RUNNING.
+  clockMin     Float         @default(0)
+  runningSince DateTime?
+  endedAt      DateTime?
+  // The account the training audience posts from in the simulated feed
+  teamName     String        @default("Joint Information Cell (EX)")
+  teamNameZh   String        @default("聯合資訊小組（演習）")
+  teamHandle   String        @default("@JointInfoCell_EX")
   createdAt    DateTime      @default(now())
   participants Participant[]
   injectEvents InjectEvent[]
@@ -128,29 +138,64 @@ model Participant {
 
 // A scripted inject (or live, unscripted inject) actually released during an exercise.
 model InjectEvent {
-  id         String   @id @default(cuid())
-  exerciseId String
-  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-  injectId   String?
-  inject     Inject?  @relation(fields: [injectId], references: [id])
-  firedAt    DateTime @default(now())
-  firedBy    String // user id of controller, or "SYSTEM" for timed release
-  note       String   @default("")
+  id          String   @id @default(cuid())
+  exerciseId  String
+  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  injectId    String?
+  inject      Inject?  @relation(fields: [injectId], references: [id])
+  firedAt     DateTime @default(now())
+  firedBy     String // user id of controller, or "SYSTEM" for timed release
+  scenarioMin Float    @default(0) // exercise clock when released
+  channel     String // FEED | EMAIL | PRESS | SITREP
+  // Text as released (scripted text, edited text, or a live inject)
+  titleEn     String?
+  titleZh     String?
+  contentEn   String   @default("")
+  contentZh   String   @default("")
+  note        String   @default("")
+  posts       Post[]
+
+  @@unique([exerciseId, injectId])
 }
 
-// A post in the simulated social feed (used from step 2 onwards).
+// A post in the simulated social feed. Exactly one author: a scenario persona,
+// an ad-hoc account the white cell made up (authorName/authorHandle), or the
+// training team (authorUserId = the trainee who wrote it, shown as the team account).
 model Post {
-  id           String   @id @default(cuid())
-  exerciseId   String
-  exercise     Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-  personaId    String?
-  persona      Persona? @relation(fields: [personaId], references: [id])
-  authorUserId String?
-  authorUser   User?    @relation(fields: [authorUserId], references: [id])
-  lang         String
-  content      String
-  parentId     String?
-  parent       Post?    @relation("Replies", fields: [parentId], references: [id])
-  replies      Post[]   @relation("Replies")
-  createdAt    DateTime @default(now())
+  id            String       @id @default(cuid())
+  exerciseId    String
+  exercise      Exercise     @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  personaId     String?
+  persona       Persona?     @relation(fields: [personaId], references: [id])
+  authorName    String?
+  authorHandle  String?
+  authorUserId  String?
+  authorUser    User?        @relation(fields: [authorUserId], references: [id])
+  lang          String // en | zh-TW
+  content       String
+  contentAlt    String? // translation into the other language, if any
+  parentId      String?
+  parent        Post?        @relation("Replies", fields: [parentId], references: [id])
+  replies       Post[]       @relation("Replies")
+  repostOfId    String?
+  repostOf      Post?        @relation("Reposts", fields: [repostOfId], references: [id])
+  reposts       Post[]       @relation("Reposts")
+  injectEventId String?
+  injectEvent   InjectEvent? @relation(fields: [injectEventId], references: [id])
+  simLikes      Int          @default(0) // simulated engagement shown on persona posts
+  simReposts    Int          @default(0)
+  scenarioMin   Float        @default(0) // exercise clock when posted
+  createdAt     DateTime     @default(now())
+  likes         PostLike[]
+
+  @@index([exerciseId, createdAt])
+}
+
+model PostLike {
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
 }

@@ -9,8 +9,8 @@ A reusable, bilingual (English / Traditional Chinese, zh-TW) platform for **info
 | Step | Scope | Status |
 | --- | --- | --- |
 | 1 | Foundation: app skeleton, roles, bilingual UI, scenario data model, sample typhoon scenario | ✅ Done |
-| 2 | Simulated social feed and white cell console (MSEL timeline, live injects, Claude-generated content) | Next |
-| 3 | Journalist channels: email inbox with AI journalists, AI video press conference | Planned |
+| 2 | Simulated social feed and white cell console (MSEL timeline, live injects, Claude-generated content) | ✅ Done |
+| 3 | Journalist channels: email inbox with AI journalists, AI video press conference | Next |
 | 4 | Evaluation, after-action review export, hosting | Planned |
 
 ## Roles
@@ -32,7 +32,18 @@ npm run setup             # create the database, seed demo users, import scenari
 npm run dev               # http://localhost:3000
 ```
 
+To let the white cell draft posts and translate with Claude, also set `ANTHROPIC_API_KEY` in `.env`. Without it everything else works and controllers write posts by hand.
+
 Demo accounts (password is `SEED_PASSWORD`, default `exercise`): `admin`, `control1`, `control2`, `trainee1`, `trainee2`. Change these before hosting anywhere.
+
+## Running an exercise
+
+1. A controller opens **White Cell**, creates an exercise from a scenario and picks a speed (scenario minutes per real minute). Every trainee account is added to it.
+2. **Start (STARTEX)** starts the exercise clock. MSEL injects release automatically when the clock reaches them; a controller can also release one early, edit it first, pause, change speed or jump ahead.
+3. Trainees open **Social feed** and work as the team account (`@JointInfoCell_EX`): post, reply, quote, repost, like, and show translations. Each team post records which trainee wrote it.
+4. The console shows the live feed, the MSEL with release status, trainee activity, SITREPs, and a **live inject** panel to post as any persona or a new ad-hoc account, reply as a persona, release a live SITREP, or ask Claude to draft posts (one, or a swarm of up to 30 accounts such as a coordinated network). Drafts are only published when a controller posts them.
+
+The clock and timed injects need no background worker: each poll from an open trainee or console page advances them.
 
 ## Scenario packages
 

@@ -2,18 +2,23 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { pick } from "@/lib/i18n-helpers";
+import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { activeExerciseFor } from "@/lib/exercise";
 
 export default async function TraineeHome() {
   const session = await requireRole("TRAINEE", "CONTROLLER", "ADMIN");
   const [t, tc, locale] = await Promise.all([getTranslations("trainee"), getTranslations("common"), getLocale()]);
-  // Until exercises can be started (step 2), show the most recent scenario.
-  const scenario = await db.scenario.findFirst({ orderBy: { importedAt: "desc" }, include: { objectives: { orderBy: { key: "asc" } } } });
+  const tf = await getTranslations("feed");
+  const exercise = await activeExerciseFor(session.uid);
+  const scenario = exercise
+    ? await db.scenario.findUnique({ where: { id: exercise.scenarioId }, include: { objectives: { orderBy: { key: "asc" } } } })
+    : null;
 
   const tools = [
-    { title: t("feed"), desc: t("feedDesc") },
-    { title: t("inbox"), desc: t("inboxDesc") },
-    { title: t("press"), desc: t("pressDesc") },
+    { title: t("feed"), desc: t("feedDesc"), href: exercise ? "/trainee/feed" : null },
+    { title: t("inbox"), desc: t("inboxDesc"), href: null },
+    { title: t("press"), desc: t("pressDesc"), href: null },
   ];
 
   return (
@@ -38,7 +43,7 @@ export default async function TraineeHome() {
             </ul>
           </>
         ) : (
-          <p className="mt-1 text-slate-600">{t("noScenario")}</p>
+          <p className="mt-1 text-slate-600">{tf("noExercise")}</p>
         )}
       </section>
 
@@ -46,10 +51,16 @@ export default async function TraineeHome() {
         <h2 className="text-sm font-semibold">{t("tools")}</h2>
         <div className="mt-2 grid gap-3 md:grid-cols-3">
           {tools.map((x) => (
-            <div key={x.title} className="rounded-lg border border-dashed border-slate-300 bg-white p-4">
+            <div key={x.title} className={`rounded-lg border bg-white p-4 ${x.href ? "border-slate-300" : "border-dashed border-slate-300"}`}>
               <p className="font-semibold">{x.title}</p>
               <p className="mt-1 text-sm text-slate-600">{x.desc}</p>
-              <p className="mt-3 text-xs text-slate-400">{tc("comingSoon")}</p>
+              {x.href ? (
+                <Link href={x.href} className="mt-3 inline-block rounded-full bg-sky-500 px-4 py-1.5 text-sm font-bold text-white hover:bg-sky-600">
+                  {tf("openFeed")}
+                </Link>
+              ) : (
+                <p className="mt-3 text-xs text-slate-400">{tc("comingSoon")}</p>
+              )}
             </div>
           ))}
         </div>
