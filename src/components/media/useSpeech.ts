@@ -8,6 +8,29 @@ function hash(s: string) {
   return Math.abs(h);
 }
 
+/** Novelty and old robotic voices that macOS and Chrome list. Never use them. */
+const ROBOTIC = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)\b/i;
+
+/** How natural a voice usually sounds: premium/neural voices first, then Siri/Google voices, then the rest. */
+function quality(v: SpeechSynthesisVoice) {
+  const n = v.name.toLowerCase();
+  if (/premium|neural|natural/.test(n)) return 4;
+  if (/enhanced|siri/.test(n)) return 3;
+  if (/google|microsoft/.test(n) || !v.localService) return 2;
+  return 1;
+}
+
+/** The best-sounding voices for the first language in `want` that has any. */
+function pickVoices(voices: SpeechSynthesisVoice[], want: string[]) {
+  for (const w of want) {
+    const match = voices.filter((v) => v.lang.replace("_", "-").startsWith(w) && !ROBOTIC.test(v.name));
+    if (!match.length) continue;
+    const best = Math.max(...match.map(quality));
+    return match.filter((v) => quality(v) === best).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  return [];
+}
+
 /** Text to speech with the browser's built-in voices. Each persona keeps the same voice. */
 export function useSpeaker() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
@@ -29,10 +52,10 @@ export function useSpeaker() {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const want = lang === "zh-TW" ? ["zh-TW", "zh-HK", "zh"] : ["en-US", "en-GB", "en"];
-      const pool = want.map((w) => voices.filter((v) => v.lang.replace("_", "-").startsWith(w))).find((p) => p.length) ?? [];
+      const pool = pickVoices(voices, want);
       if (pool.length) u.voice = pool[hash(voiceSeed) % pool.length];
       u.lang = lang === "zh-TW" ? "zh-TW" : "en-US";
-      u.rate = 1.02;
+      u.rate = 1;
       u.onstart = () => setSpeakingId(id);
       u.onend = u.onerror = () => setSpeakingId((cur) => (cur === id ? null : cur));
       window.speechSynthesis.speak(u);
