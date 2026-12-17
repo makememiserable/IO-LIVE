@@ -2,7 +2,7 @@ import { db } from "./db";
 import { scenarioClock, tick } from "./exercise";
 import type { Session } from "./session";
 
-export type MediaPersona = { id: string; key: string; nameEn: string; nameZh: string; handle: string; kind: string; primaryLang: string };
+export type MediaPersona = { id: string; key: string; nameEn: string; nameZh: string; handle: string; kind: string; primaryLang: string; voice: string | null };
 
 export type InboxMessage = {
   id: string;
@@ -63,7 +63,7 @@ export type MediaState = {
   journalists: MediaPersona[]; // personas that can write or attend (white cell pickers)
 };
 
-const personaView = (p: { id: string; key: string; nameEn: string; nameZh: string; handle: string; kind: string; primaryLang: string }): MediaPersona => ({
+const personaView = (p: { id: string; key: string; nameEn: string; nameZh: string; handle: string; kind: string; primaryLang: string; voice: string | null }): MediaPersona => ({
   id: p.id,
   key: p.key,
   nameEn: p.nameEn,
@@ -71,6 +71,7 @@ const personaView = (p: { id: string; key: string; nameEn: string; nameZh: strin
   handle: p.handle,
   kind: p.kind,
   primaryLang: p.primaryLang,
+  voice: p.voice,
 });
 
 export async function getMediaState(exerciseId: string, session: Session): Promise<MediaState | null> {

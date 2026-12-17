@@ -75,6 +75,8 @@ model Persona {
   verified      Boolean       @default(false)
   // Guidance for white cell / Claude when generating content as this persona
   behaviorNotes String
+  // Spoken voice in the press room: female | male (null lets the app choose)
+  voice         String?
   posts         Post[]
   emailThreads  EmailThread[]
   pressTurns    PressTurn[]

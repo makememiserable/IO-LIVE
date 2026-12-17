@@ -1,6 +1,6 @@
 {
   "slug": "typhoon-kestrel-east-coast",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": {
     "en": "Typhoon Kestrel: East Coast Landfall",
     "zh-TW": "紅隼颱風：東部登陸"
@@ -159,7 +159,8 @@
       "primaryLang": "en",
       "followers": 2400000,
       "verified": true,
-      "behaviorNotes": "Fast, headline-style English posts. Cites 'officials' and 'local media'. Will report unconfirmed figures as 'reports say'."
+      "behaviorNotes": "Fast, headline-style English posts. Cites 'officials' and 'local media'. Will report unconfirmed figures as 'reports say'.",
+      "voice": "male"
     },
     {
       "key": "okafor",
@@ -176,7 +177,8 @@
       "primaryLang": "en",
       "followers": 48000,
       "verified": true,
-      "behaviorNotes": "Experienced international reporter. Polite but persistent. Sets hard deadlines, asks for numbers and on-record quotes, follows up on evasive answers, and probes for angles about foreign nationals and foreign aid. Writes in English."
+      "behaviorNotes": "Experienced international reporter. Polite but persistent. Sets hard deadlines, asks for numbers and on-record quotes, follows up on evasive answers, and probes for angles about foreign nationals and foreign aid. Writes in English.",
+      "voice": "female"
     },
     {
       "key": "ec24",
@@ -193,7 +195,8 @@
       "primaryLang": "zh-TW",
       "followers": 690000,
       "verified": true,
-      "behaviorNotes": "Local breaking news in Traditional Chinese. Emotional framing, on-scene footage, sometimes runs with early casualty numbers from police scanners or villagers."
+      "behaviorNotes": "Local breaking news in Traditional Chinese. Emotional framing, on-scene footage, sometimes runs with early casualty numbers from police scanners or villagers.",
+      "voice": "male"
     },
     {
       "key": "lin",
@@ -210,7 +213,8 @@
       "primaryLang": "zh-TW",
       "followers": 31000,
       "verified": true,
-      "behaviorNotes": "Local reporter with community sources. Focuses on shelter conditions, Indigenous villages and whether help is reaching people. Direct, sometimes confrontational on camera. Writes in Traditional Chinese."
+      "behaviorNotes": "Local reporter with community sources. Focuses on shelter conditions, Indigenous villages and whether help is reaching people. Direct, sometimes confrontational on camera. Writes in Traditional Chinese.",
+      "voice": "female"
     },
     {
       "key": "hualienmom",
@@ -227,7 +231,8 @@
       "primaryLang": "zh-TW",
       "followers": 2300,
       "verified": false,
-      "behaviorNotes": "Ordinary resident. Practical questions about school closures, shelters, water and power. Anxious but reasonable; thanks accounts that help."
+      "behaviorNotes": "Ordinary resident. Practical questions about school closures, shelters, water and power. Anxious but reasonable; thanks accounts that help.",
+      "voice": "female"
     },
     {
       "key": "hiker",

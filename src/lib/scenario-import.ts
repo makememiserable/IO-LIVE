@@ -10,6 +10,9 @@ import type { ScenarioFile } from "./scenario-schema";
 export async function importScenario(db: PrismaClient, s: ScenarioFile) {
   const existing = await db.scenario.findUnique({ where: { slug: s.slug }, include: { _count: { select: { exercises: true } } } });
   if (existing && existing._count.exercises > 0) {
+    // Voices only change how questions sound, so they may be updated on a used scenario.
+    for (const p of s.personas)
+      await db.persona.updateMany({ where: { scenarioId: existing.id, key: p.key }, data: { voice: p.voice ?? null } });
     return { slug: s.slug, skipped: true as const, reason: "already used by an exercise" };
   }
   await db.$transaction(async (tx) => {
@@ -47,6 +50,7 @@ export async function importScenario(db: PrismaClient, s: ScenarioFile) {
             followers: p.followers,
             verified: p.verified,
             behaviorNotes: p.behaviorNotes,
+            voice: p.voice ?? null,
           })),
         },
         injects: {

@@ -26,6 +26,8 @@ export const personaSchema = z.object({
   followers: z.number().int().nonnegative(),
   verified: z.boolean().default(false),
   behaviorNotes: z.string().min(1),
+  /** Which kind of neural voice reads this persona's press questions aloud. */
+  voice: z.enum(["female", "male"]).optional(),
 });
 
 export const injectSchema = z.object({

@@ -31,24 +31,60 @@ function pickVoices(voices: SpeechSynthesisVoice[], want: string[]) {
   return [];
 }
 
-/** Text to speech with the browser's built-in voices. Each persona keeps the same voice. */
+/** A tiny silent WAV, played on the first tap so Safari lets later audio play on its own. */
+function silentWav() {
+  const n = 800;
+  const b = new DataView(new ArrayBuffer(44 + n));
+  const str = (o: number, t: string) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); b.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); b.setUint32(16, 16, true);
+  b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true);
+  b.setUint16(32, 1, true); b.setUint16(34, 8, true); str(36, "data"); b.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+}
+
+/**
+ * Text to speech. Uses the server's neural voices (Azure) when they are set up,
+ * otherwise the browser's built-in voices. Each persona keeps the same voice.
+ */
 export function useSpeaker() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const urlRef = useRef<string | null>(null);
+  const neuralRef = useRef(true); // false once the server says neural voices are not set up
+  const reqRef = useRef(0);
   useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (typeof window === "undefined") return;
+    const audio = new Audio();
+    audioRef.current = audio;
+    const unlock = () => {
+      const src = silentWav();
+      audio.src = src;
+      audio.play().catch(() => {}).finally(() => URL.revokeObjectURL(src));
+      window.removeEventListener("pointerdown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock);
+    const hasSynth = "speechSynthesis" in window;
     const load = () => setVoices(window.speechSynthesis.getVoices());
-    load();
-    window.speechSynthesis.addEventListener("voiceschanged", load);
+    if (hasSynth) {
+      load();
+      window.speechSynthesis.addEventListener("voiceschanged", load);
+    }
     return () => {
-      window.speechSynthesis.removeEventListener("voiceschanged", load);
-      window.speechSynthesis.cancel();
+      window.removeEventListener("pointerdown", unlock);
+      audio.pause();
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      if (hasSynth) {
+        window.speechSynthesis.removeEventListener("voiceschanged", load);
+        window.speechSynthesis.cancel();
+      }
     };
   }, []);
 
-  const speak = useCallback(
+  const browserSpeak = useCallback(
     (id: string, text: string, lang: string, voiceSeed: string) => {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) return setSpeakingId((cur) => (cur === id ? null : cur));
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const want = lang === "zh-TW" ? ["zh-TW", "zh-HK", "zh"] : ["en-US", "en-GB", "en"];
@@ -62,7 +98,42 @@ export function useSpeaker() {
     },
     [voices],
   );
+
+  const speak = useCallback(
+    async (id: string, text: string, lang: string, voiceSeed: string, gender?: string | null) => {
+      const req = ++reqRef.current;
+      audioRef.current?.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const audio = audioRef.current;
+      if (neuralRef.current && audio) {
+        try {
+          setSpeakingId(id);
+          const res = await fetch("/api/tts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, lang: lang === "zh-TW" ? "zh-TW" : "en", seed: voiceSeed, gender: gender ?? null }),
+          });
+          if (res.status === 501) neuralRef.current = false;
+          if (!res.ok) throw new Error(String(res.status));
+          const blob = await res.blob();
+          if (req !== reqRef.current) return; // a newer question started meanwhile
+          if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+          urlRef.current = URL.createObjectURL(blob);
+          audio.src = urlRef.current;
+          audio.onended = audio.onerror = () => setSpeakingId((cur) => (cur === id ? null : cur));
+          await audio.play();
+          return;
+        } catch {
+          if (req !== reqRef.current) return;
+        }
+      }
+      browserSpeak(id, text, lang, voiceSeed);
+    },
+    [browserSpeak],
+  );
   const stop = useCallback(() => {
+    reqRef.current++;
+    audioRef.current?.pause();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setSpeakingId(null);
   }, []);

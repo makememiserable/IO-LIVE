@@ -76,6 +76,12 @@ A scenario that has been used by an exercise is never overwritten on re-import. 
 - `replyDeadlineMin` on EMAIL injects: minutes after release by which the journalist wants an answer.
 - `press` on PRESS injects: `attendees` (persona keys) and scripted `questions` (`persona`, `en`, `zh-TW`) used when Claude is unavailable.
 
+## Press room voices
+
+Journalists' questions are read aloud. With `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` in `.env`, the server uses Azure neural voices: native Taiwan Mandarin (HsiaoChen, HsiaoYu, YunJhe) and several English accents. Azure's free tier gives 500,000 characters a month, far more than a press conference uses. Without the key, or if Azure fails, the browser's own voices are used.
+
+Give a persona `"voice": "female"` or `"male"` in `scenario.json` to pick its kind of voice. Each persona always keeps the same voice.
+
 ## Video avatars
 
 The press room ships with a free, built-in animated avatar (`src/components/media/JournalistAvatar.tsx`) and the browser's own voices. A commercial real-time avatar service (for example a face-only, bring-your-own-LLM API) can replace it behind the same component, with Claude still writing the questions.

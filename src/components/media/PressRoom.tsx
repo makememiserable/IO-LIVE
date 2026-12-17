@@ -87,7 +87,7 @@ export function PressRoom() {
   useEffect(() => {
     if (!lastQ || spoken.current.has(lastQ.id)) return;
     spoken.current.add(lastQ.id);
-    if (sound) speak(lastQ.id, lastQ.text, lastQ.lang, lastQ.persona?.key ?? "x");
+    if (sound) speak(lastQ.id, lastQ.text, lastQ.lang, lastQ.persona?.key ?? "x", lastQ.persona?.voice);
   }, [lastQ, sound, speak]);
 
   async function begin() {
@@ -212,7 +212,7 @@ export function PressRoom() {
                 <p className="mt-1 text-lg leading-snug">{lastQ.text}</p>
                 <div className="mt-2 flex gap-3 text-[12px]">
                   {lastQ.textAlt && <button type="button" onClick={() => setShowAlt(!showAlt)} className="text-sky-300 hover:underline">{t("showTranslation")}</button>}
-                  <button type="button" onClick={() => speak(lastQ.id, lastQ.text, lastQ.lang, lastQ.persona?.key ?? "x")} className="text-sky-300 hover:underline">{t("replay")}</button>
+                  <button type="button" onClick={() => speak(lastQ.id, lastQ.text, lastQ.lang, lastQ.persona?.key ?? "x", lastQ.persona?.voice)} className="text-sky-300 hover:underline">{t("replay")}</button>
                 </div>
                 {showAlt && lastQ.textAlt && <p className="mt-2 text-slate-300">{lastQ.textAlt}</p>}
               </>
