@@ -29,7 +29,7 @@ Requires Node.js 20+.
 npm install
 cp .env.example .env      # then set AUTH_SECRET (openssl rand -base64 32)
 npm run setup             # create the database, seed demo users, import scenarios
-npm run dev               # http://localhost:3000
+npm run dev               # http://localhost:3000 (also creates or updates the database first)
 ```
 
 To let the white cell draft posts and translate with Claude, also set `ANTHROPIC_API_KEY` in `.env`. Without it everything else works and controllers write posts by hand.
