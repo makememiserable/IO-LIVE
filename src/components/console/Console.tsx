@@ -11,14 +11,20 @@ import { ExerciseControls } from "./ExerciseControls";
 import { MselPanel } from "./MselPanel";
 import { LiveInjectPanel } from "./LiveInjectPanel";
 import type { ConsoleInject, ConsolePersona } from "./types";
+import type { MediaState } from "@/lib/media";
+import { useMediaState } from "../media/useMediaState";
+import { ConsoleEmail } from "./ConsoleEmail";
+import { ConsolePress } from "./ConsolePress";
 
 export function Console({
   initial,
+  initialMedia,
   injects,
   personas,
   claudeOn,
 }: {
   initial: ExerciseState;
+  initialMedia: MediaState | null;
   injects: ConsoleInject[];
   personas: ConsolePersona[];
   claudeOn: boolean;
@@ -27,7 +33,11 @@ export function Console({
   const { state, refresh, fetchedAt } = useExerciseState(initial.exercise.id, initial);
   const clock = useLiveClock(state, fetchedAt);
   const [replyTo, setReplyTo] = useState<FeedPost | null>(null);
+  const [tab, setTab] = useState<"feed" | "email" | "press">("feed");
+  const media = useMediaState(initial.exercise.id, initialMedia);
   if (!state) return null;
+  const drafts = media.state?.threads.reduce((n, th) => n + th.messages.filter((m) => m.status === "DRAFT").length, 0) ?? 0;
+  const pressLive = media.state?.press.some((p) => p.status === "LIVE");
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 p-4 xl:grid-cols-[380px_minmax(0,1fr)_380px]">
@@ -40,7 +50,7 @@ export function Console({
               <li key={a.name} className="flex justify-between gap-2">
                 <span>{a.name}</span>
                 <span className="text-slate-500">
-                  {t("teamPosts")}: {a.posts} · {a.lastMin >= 0 ? t("lastPost", { time: clockLabel(a.lastMin) }) : t("none")}
+                  {t("activityCounts", { posts: a.posts, emails: a.emails, press: a.pressAnswers })} · {a.lastMin >= 0 ? t("lastPost", { time: clockLabel(a.lastMin) }) : t("none")}
                 </span>
               </li>
             ))}
@@ -49,8 +59,23 @@ export function Console({
         <MselPanel injects={injects} personas={personas} state={state} clock={clock} refresh={refresh} />
       </div>
       <section className="rounded-lg border border-slate-200 bg-white xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
-        <h2 className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 px-4 py-3 text-lg font-bold backdrop-blur">{t("liveFeed")}</h2>
-        <FeedTimeline state={state} refresh={refresh} mode="observe" onReplyAsPersona={setReplyTo} />
+        <div className="sticky top-0 z-10 flex gap-1 border-b border-slate-200 bg-white/95 px-2 pt-2 backdrop-blur">
+          {(
+            [
+              ["feed", t("tabFeed"), null],
+              ["email", t("tabEmail"), drafts > 0 ? <span key="d" className="ml-1 rounded-full bg-violet-600 px-1.5 text-[11px] text-white">{drafts}</span> : null],
+              ["press", t("tabPress"), pressLive ? <span key="l" className="ml-1 rounded bg-red-600 px-1 text-[10px] text-white">LIVE</span> : null],
+            ] as const
+          ).map(([key, label, badge]) => (
+            <button key={key} type="button" onClick={() => setTab(key)} className={`rounded-t px-4 py-2 text-sm font-bold ${tab === key ? "border-b-2 border-sky-500 text-slate-900" : "text-slate-500"}`}>
+              {label}
+              {badge}
+            </button>
+          ))}
+        </div>
+        {tab === "feed" && <FeedTimeline state={state} refresh={refresh} mode="observe" onReplyAsPersona={setReplyTo} />}
+        {tab === "email" && media.state && <ConsoleEmail media={media.state} refresh={media.refresh} clock={clock} claudeOn={claudeOn} />}
+        {tab === "press" && media.state && <ConsolePress media={media.state} refresh={media.refresh} />}
       </section>
       <div className="space-y-4 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:pr-1">
         <LiveInjectPanel state={state} personas={personas} replyTo={replyTo} clearReply={() => setReplyTo(null)} claudeOn={claudeOn} refresh={refresh} />

@@ -17,8 +17,8 @@ export default async function TraineeHome() {
 
   const tools = [
     { title: t("feed"), desc: t("feedDesc"), href: exercise ? "/trainee/feed" : null },
-    { title: t("inbox"), desc: t("inboxDesc"), href: null },
-    { title: t("press"), desc: t("pressDesc"), href: null },
+    { title: t("inbox"), desc: t("inboxDesc"), href: exercise ? "/trainee/inbox" : null },
+    { title: t("press"), desc: t("pressDesc"), href: exercise ? "/trainee/press" : null },
   ];
 
   return (
@@ -56,7 +56,7 @@ export default async function TraineeHome() {
               <p className="mt-1 text-sm text-slate-600">{x.desc}</p>
               {x.href ? (
                 <Link href={x.href} className="mt-3 inline-block rounded-full bg-sky-500 px-4 py-1.5 text-sm font-bold text-white hover:bg-sky-600">
-                  {tf("openFeed")}
+                  {tf("open")}
                 </Link>
               ) : (
                 <p className="mt-3 text-xs text-slate-400">{tc("comingSoon")}</p>

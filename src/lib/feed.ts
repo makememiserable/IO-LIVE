@@ -45,7 +45,7 @@ export type ExerciseState = {
   /** White cell only: MSEL inject id -> scenario minute it was released. */
   released: Record<string, number>;
   /** White cell only: team posts per trainee. */
-  activity: { name: string; posts: number; lastMin: number }[];
+  activity: { name: string; posts: number; emails: number; pressAnswers: number; lastMin: number }[];
   serverTime: string;
 };
 
@@ -90,8 +90,13 @@ export async function getExerciseState(exerciseId: string, session: Session, lim
     for (const e of evs) released[e.injectId!] = e.scenarioMin;
     const parts = await db.participant.findMany({ where: { exerciseId }, include: { user: { select: { id: true, displayName: true } } } });
     for (const pt of parts) {
-      const agg = await db.post.aggregate({ where: { exerciseId, authorUserId: pt.userId }, _count: true, _max: { scenarioMin: true } });
-      activity.push({ name: pt.user.displayName, posts: agg._count, lastMin: agg._max.scenarioMin ?? -1 });
+      const [agg, em, pr] = await Promise.all([
+        db.post.aggregate({ where: { exerciseId, authorUserId: pt.userId }, _count: true, _max: { scenarioMin: true } }),
+        db.emailMessage.aggregate({ where: { thread: { exerciseId }, authorUserId: pt.userId }, _count: true, _max: { scenarioMin: true } }),
+        db.pressTurn.aggregate({ where: { session: { exerciseId }, authorUserId: pt.userId }, _count: true, _max: { scenarioMin: true } }),
+      ]);
+      const last = Math.max(agg._max.scenarioMin ?? -1, em._max.scenarioMin ?? -1, pr._max.scenarioMin ?? -1);
+      activity.push({ name: pt.user.displayName, posts: agg._count, emails: em._count, pressAnswers: pr._count, lastMin: last });
     }
   }
   const liked = new Set(myLikes.map((l) => l.postId));

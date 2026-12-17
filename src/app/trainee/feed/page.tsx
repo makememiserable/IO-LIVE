@@ -1,19 +1,15 @@
-import { redirect } from "next/navigation";
-import { requireRole } from "@/lib/auth";
-import { activeExerciseFor } from "@/lib/exercise";
-import { getExerciseState } from "@/lib/feed";
 import { AppShell } from "@/components/AppShell";
 import { TraineeFeed } from "@/components/feed/TraineeFeed";
+import { TraineeShell } from "@/components/trainee/TraineeShell";
+import { loadTraineeExercise } from "../load";
 
 export default async function TraineeFeedPage() {
-  const session = await requireRole("TRAINEE");
-  const ex = await activeExerciseFor(session.uid);
-  if (!ex) redirect("/trainee");
-  const initial = await getExerciseState(ex.id, session);
-  if (!initial) redirect("/trainee");
+  const { session, ex, initial, media } = await loadTraineeExercise();
   return (
     <AppShell session={session} path="/trainee/feed" wide>
-      <TraineeFeed exerciseId={ex.id} initial={initial} />
+      <TraineeShell exerciseId={ex.id} initial={initial} initialMedia={media} active="feed">
+        <TraineeFeed />
+      </TraineeShell>
     </AppShell>
   );
 }

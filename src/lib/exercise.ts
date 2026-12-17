@@ -66,6 +66,40 @@ export async function releaseInject(
           note: override.note ?? "",
         },
       });
+      if (inject.channel === "EMAIL" && inject.personaKey) {
+        const persona = await tx.persona.findUnique({ where: { scenarioId_key: { scenarioId: inject.scenarioId, key: inject.personaKey } } });
+        if (persona) {
+          const zhFirst = persona.primaryLang === "zh-TW";
+          await tx.emailThread.create({
+            data: {
+              exerciseId: ex.id,
+              personaId: persona.id,
+              subjectEn: inject.subjectEn ?? "(no subject)",
+              subjectZh: inject.subjectZh ?? "（無主旨）",
+              injectEventId: ev.id,
+              deadlineMin: inject.replyDeadlineMin ? clock + inject.replyDeadlineMin : null,
+              messages: {
+                create: { direction: "IN", source: "SCRIPTED", lang: persona.primaryLang, body: zhFirst ? contentZh : contentEn, bodyAlt: zhFirst ? contentEn : contentZh, scenarioMin: clock },
+              },
+            },
+          });
+        }
+      }
+      if (inject.channel === "PRESS") {
+        const press = inject.pressJson ? (JSON.parse(inject.pressJson) as { attendees: string[]; questions: unknown[] }) : { attendees: inject.personaKey ? [inject.personaKey] : [], questions: [] };
+        await tx.pressSession.create({
+          data: {
+            exerciseId: ex.id,
+            injectEventId: ev.id,
+            titleEn: `Press conference (${inject.serial})`,
+            titleZh: `記者會（${inject.serial}）`,
+            briefEn: contentEn,
+            briefZh: contentZh,
+            attendees: press.attendees.join(","),
+            scriptJson: JSON.stringify(press.questions),
+          },
+        });
+      }
       if (inject.channel === "FEED" && inject.personaKey) {
         const persona = await tx.persona.findUnique({ where: { scenarioId_key: { scenarioId: inject.scenarioId, key: inject.personaKey } } });
         if (persona) {

@@ -12,16 +12,18 @@ datasource db {
 }
 
 model User {
-  id           String        @id @default(cuid())
-  username     String        @unique
+  id           String         @id @default(cuid())
+  username     String         @unique
   displayName  String
   passwordHash String
   role         String // TRAINEE | CONTROLLER | ADMIN
-  locale       String        @default("en") // en | zh-TW
-  createdAt    DateTime      @default(now())
+  locale       String         @default("en") // en | zh-TW
+  createdAt    DateTime       @default(now())
   participants Participant[]
   posts        Post[]
   likes        PostLike[]
+  emails       EmailMessage[]
+  pressTurns   PressTurn[]
 }
 
 // A reusable scenario package, imported from scenarios/<slug>/scenario.json
@@ -58,9 +60,9 @@ model Objective {
 
 // A simulated actor in the information environment (all fictional).
 model Persona {
-  id            String   @id @default(cuid())
+  id            String        @id @default(cuid())
   scenarioId    String
-  scenario      Scenario @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  scenario      Scenario      @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
   key           String // stable reference used by injects, e.g. "cwo"
   handle        String // e.g. @EastCoastMom_EX
   nameEn        String
@@ -69,11 +71,13 @@ model Persona {
   bioEn         String
   bioZh         String
   primaryLang   String // en | zh-TW
-  followers     Int      @default(0)
-  verified      Boolean  @default(false)
+  followers     Int           @default(0)
+  verified      Boolean       @default(false)
   // Guidance for white cell / Claude when generating content as this persona
   behaviorNotes String
   posts         Post[]
+  emailThreads  EmailThread[]
+  pressTurns    PressTurn[]
 
   @@unique([scenarioId, key])
 }
@@ -96,6 +100,10 @@ model Inject {
   expectedActionZh String
   objectiveKeys    String // comma-separated objective keys
   controllerNotes  String        @default("")
+  // EMAIL: minutes after release the journalist expects an answer
+  replyDeadlineMin Int?
+  // PRESS: JSON { attendees: string[], questions: {persona, en, zh}[] } (scripted fallback)
+  pressJson        String        @default("")
   events           InjectEvent[]
 
   @@unique([scenarioId, serial])
@@ -103,26 +111,30 @@ model Inject {
 
 // One run of a scenario with a specific training audience.
 model Exercise {
-  id           String        @id @default(cuid())
-  scenarioId   String
-  scenario     Scenario      @relation(fields: [scenarioId], references: [id])
-  name         String
-  status       String        @default("PLANNED") // PLANNED | RUNNING | PAUSED | ENDED
-  speed        Float         @default(1) // scenario minutes per real minute
-  startedAt    DateTime?
+  id             String         @id @default(cuid())
+  scenarioId     String
+  scenario       Scenario       @relation(fields: [scenarioId], references: [id])
+  name           String
+  status         String         @default("PLANNED") // PLANNED | RUNNING | PAUSED | ENDED
+  speed          Float          @default(1) // scenario minutes per real minute
+  startedAt      DateTime?
   // Exercise clock: scenario minutes banked before the current running segment,
   // plus (now - runningSince) * speed while RUNNING.
-  clockMin     Float         @default(0)
-  runningSince DateTime?
-  endedAt      DateTime?
+  clockMin       Float          @default(0)
+  runningSince   DateTime?
+  endedAt        DateTime?
   // The account the training audience posts from in the simulated feed
-  teamName     String        @default("Joint Information Cell (EX)")
-  teamNameZh   String        @default("聯合資訊小組（演習）")
-  teamHandle   String        @default("@JointInfoCell_EX")
-  createdAt    DateTime      @default(now())
-  participants Participant[]
-  injectEvents InjectEvent[]
-  posts        Post[]
+  teamName       String         @default("Joint Information Cell (EX)")
+  teamNameZh     String         @default("聯合資訊小組（演習）")
+  teamHandle     String         @default("@JointInfoCell_EX")
+  // How AI journalists answer trainee emails: AUTO (sent at once), REVIEW (white cell approves), MANUAL (no AI)
+  journalistMode String         @default("AUTO")
+  emailThreads   EmailThread[]
+  pressSessions  PressSession[]
+  createdAt      DateTime       @default(now())
+  participants   Participant[]
+  injectEvents   InjectEvent[]
+  posts          Post[]
 }
 
 model Participant {
@@ -138,22 +150,24 @@ model Participant {
 
 // A scripted inject (or live, unscripted inject) actually released during an exercise.
 model InjectEvent {
-  id          String   @id @default(cuid())
-  exerciseId  String
-  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-  injectId    String?
-  inject      Inject?  @relation(fields: [injectId], references: [id])
-  firedAt     DateTime @default(now())
-  firedBy     String // user id of controller, or "SYSTEM" for timed release
-  scenarioMin Float    @default(0) // exercise clock when released
-  channel     String // FEED | EMAIL | PRESS | SITREP
+  id            String         @id @default(cuid())
+  exerciseId    String
+  exercise      Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  injectId      String?
+  inject        Inject?        @relation(fields: [injectId], references: [id])
+  firedAt       DateTime       @default(now())
+  firedBy       String // user id of controller, or "SYSTEM" for timed release
+  scenarioMin   Float          @default(0) // exercise clock when released
+  channel       String // FEED | EMAIL | PRESS | SITREP
   // Text as released (scripted text, edited text, or a live inject)
-  titleEn     String?
-  titleZh     String?
-  contentEn   String   @default("")
-  contentZh   String   @default("")
-  note        String   @default("")
-  posts       Post[]
+  titleEn       String?
+  titleZh       String?
+  contentEn     String         @default("")
+  contentZh     String         @default("")
+  note          String         @default("")
+  posts         Post[]
+  emailThreads  EmailThread[]
+  pressSessions PressSession[]
 
   @@unique([exerciseId, injectId])
 }
@@ -198,4 +212,79 @@ model PostLike {
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([postId, userId])
+}
+
+// An email conversation between a journalist persona and the training team.
+model EmailThread {
+  id            String         @id @default(cuid())
+  exerciseId    String
+  exercise      Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  personaId     String
+  persona       Persona        @relation(fields: [personaId], references: [id])
+  subjectEn     String
+  subjectZh     String
+  injectEventId String?
+  injectEvent   InjectEvent?   @relation(fields: [injectEventId], references: [id])
+  deadlineMin   Float? // scenario minute the journalist needs an answer by
+  createdAt     DateTime       @default(now())
+  messages      EmailMessage[]
+
+  @@index([exerciseId])
+}
+
+model EmailMessage {
+  id           String      @id @default(cuid())
+  threadId     String
+  thread       EmailThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  direction    String // IN (journalist -> team) | OUT (team -> journalist)
+  source       String // SCRIPTED | AI | CONTROLLER | TEAM
+  status       String      @default("SENT") // SENT | DRAFT (AI reply waiting for white cell review)
+  authorUserId String?
+  authorUser   User?       @relation(fields: [authorUserId], references: [id])
+  lang         String
+  body         String
+  bodyAlt      String?
+  readByTeam   Boolean     @default(false)
+  scenarioMin  Float       @default(0)
+  createdAt    DateTime    @default(now())
+}
+
+// A simulated press conference.
+model PressSession {
+  id            String       @id @default(cuid())
+  exerciseId    String
+  exercise      Exercise     @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  injectEventId String?
+  injectEvent   InjectEvent? @relation(fields: [injectEventId], references: [id])
+  status        String       @default("OPEN") // OPEN | LIVE | CLOSED
+  titleEn       String
+  titleZh       String
+  briefEn       String       @default("")
+  briefZh       String       @default("")
+  attendees     String // comma-separated persona keys
+  scriptJson    String       @default("[]") // scripted fallback questions
+  scriptIdx     Int          @default(0)
+  maxQuestions  Int          @default(8)
+  startedAt     DateTime?
+  endedAt       DateTime?
+  createdAt     DateTime     @default(now())
+  turns         PressTurn[]
+}
+
+model PressTurn {
+  id           String       @id @default(cuid())
+  sessionId    String
+  session      PressSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role         String // JOURNALIST | SPOKESPERSON | MODERATOR
+  status       String       @default("DONE") // DONE | QUEUED (white cell question waiting its turn)
+  source       String // AI | SCRIPTED | CONTROLLER | TEAM
+  personaId    String?
+  persona      Persona?     @relation(fields: [personaId], references: [id])
+  authorUserId String?
+  authorUser   User?        @relation(fields: [authorUserId], references: [id])
+  lang         String
+  text         String
+  textAlt      String?
+  scenarioMin  Float        @default(0)
+  createdAt    DateTime     @default(now())
 }

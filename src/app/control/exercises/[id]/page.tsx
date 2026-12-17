@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getExerciseState } from "@/lib/feed";
+import { getMediaState } from "@/lib/media";
 import { claudeConfigured } from "@/lib/claude";
 import { AppShell } from "@/components/AppShell";
 import { Console } from "@/components/console/Console";
@@ -14,7 +15,7 @@ export default async function ExerciseConsolePage({ params }: { params: Promise<
     include: { scenario: { include: { injects: { orderBy: { offsetMin: "asc" } }, personas: { orderBy: [{ kind: "asc" }, { key: "asc" }] } } } },
   });
   if (!ex) notFound();
-  const initial = await getExerciseState(id, session);
+  const [initial, initialMedia] = await Promise.all([getExerciseState(id, session), getMediaState(id, session)]);
   if (!initial) notFound();
   const injects = ex.scenario.injects.map((i) => ({
     id: i.id, serial: i.serial, offsetMin: i.offsetMin, phase: i.phase, channel: i.channel, personaKey: i.personaKey,
@@ -25,7 +26,7 @@ export default async function ExerciseConsolePage({ params }: { params: Promise<
   return (
     <AppShell session={session} path={`/control/exercises/${id}`} wide>
       <div className="flex-1 bg-slate-50">
-        <Console initial={initial} injects={injects} personas={personas} claudeOn={claudeConfigured()} />
+        <Console initial={initial} initialMedia={initialMedia} injects={injects} personas={personas} claudeOn={claudeConfigured()} />
       </div>
     </AppShell>
   );

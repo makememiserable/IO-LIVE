@@ -64,6 +64,8 @@ export async function importScenario(db: PrismaClient, s: ScenarioFile) {
             expectedActionZh: i.expectedAction["zh-TW"],
             objectiveKeys: i.objectives.join(","),
             controllerNotes: i.controllerNotes,
+            replyDeadlineMin: i.replyDeadlineMin ?? null,
+            pressJson: i.press ? JSON.stringify(i.press) : "",
           })),
         },
       },

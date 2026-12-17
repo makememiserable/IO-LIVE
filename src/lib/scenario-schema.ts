@@ -39,6 +39,15 @@ export const injectSchema = z.object({
   expectedAction: bilingual,
   objectives: z.array(z.string()).min(1),
   controllerNotes: z.string().default(""),
+  /** EMAIL: minutes after release by which the journalist wants an answer. */
+  replyDeadlineMin: z.number().int().positive().optional(),
+  /** PRESS: who attends, and scripted questions used when Claude is not available. */
+  press: z
+    .object({
+      attendees: z.array(z.string()).min(1),
+      questions: z.array(z.object({ persona: z.string(), en: z.string().min(1), "zh-TW": z.string().min(1) })).default([]),
+    })
+    .optional(),
 });
 
 export const scenarioSchema = z
@@ -70,6 +79,11 @@ export const scenarioSchema = z
         ctx.addIssue({ code: "custom", path: ["injects", i, "subject"], message: "EMAIL injects need a subject" });
       if (inj.offsetMin > s.durationH * 60)
         ctx.addIssue({ code: "custom", path: ["injects", i, "offsetMin"], message: "Inject falls after the scenario ends" });
+      if (inj.channel === "PRESS" && !inj.press)
+        ctx.addIssue({ code: "custom", path: ["injects", i, "press"], message: "PRESS injects need press.attendees" });
+      for (const k of [...(inj.press?.attendees ?? []), ...(inj.press?.questions.map((q) => q.persona) ?? [])])
+        if (!personaKeys.has(k))
+          ctx.addIssue({ code: "custom", path: ["injects", i, "press"], message: `Unknown persona "${k}"` });
       for (const k of inj.objectives)
         if (!objectiveKeys.has(k))
           ctx.addIssue({ code: "custom", path: ["injects", i, "objectives"], message: `Unknown objective "${k}"` });

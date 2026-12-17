@@ -10,8 +10,8 @@ A reusable, bilingual (English / Traditional Chinese, zh-TW) platform for **info
 | --- | --- | --- |
 | 1 | Foundation: app skeleton, roles, bilingual UI, scenario data model, sample typhoon scenario | ✅ Done |
 | 2 | Simulated social feed and white cell console (MSEL timeline, live injects, Claude-generated content) | ✅ Done |
-| 3 | Journalist channels: email inbox with AI journalists, AI video press conference | Next |
-| 4 | Evaluation, after-action review export, hosting | Planned |
+| 3 | Journalist channels: email inbox with AI journalists, AI video press conference | ✅ Done |
+| 4 | Evaluation, after-action review export, hosting | Next |
 
 ## Roles
 
@@ -43,6 +43,9 @@ Demo accounts (password is `SEED_PASSWORD`, default `exercise`): `admin`, `contr
 3. Trainees open **Social feed** and work as the team account (`@JointInfoCell_EX`): post, reply, quote, repost, like, and show translations. Each team post records which trainee wrote it.
 4. The console shows the live feed, the MSEL with release status, trainee activity, SITREPs, and a **live inject** panel to post as any persona or a new ad-hoc account, reply as a persona, release a live SITREP, or ask Claude to draft posts (one, or a swarm of up to 30 accounts such as a coordinated network). Drafts are only published when a controller posts them.
 
+5. **Media inbox.** EMAIL injects arrive in the trainees' inbox with the journalist's deadline. When the team replies, Claude answers as the journalist (up to 3 follow-ups per thread). The white cell chooses whether these replies go out automatically, wait for review, or are switched off, and can write as any journalist at any time.
+6. **Press conference.** A PRESS inject opens the press room. The spokesperson gives an opening statement, then AI journalists ask questions aloud (browser text-to-speech) on animated video tiles; the spokesperson answers by voice (browser speech recognition) or typing. Claude picks who asks next and follows up on weak answers; without Claude the scenario's scripted questions are used. Controllers can queue their own questions, which are asked next. The full transcript is kept.
+
 The clock and timed injects need no background worker: each poll from an open trainee or console page advances them.
 
 ## Scenario packages
@@ -67,6 +70,15 @@ A scenario that has been used by an exercise is never overwritten on re-import. 
 ### Included scenario
 
 `typhoon-kestrel-east-coast`: Typhoon Kestrel (fictional) makes landfall near Hualien. 72 scenario hours, 21 injects, 14 personas, covering public safety messaging, a reservoir rumor, influencer amplification, a donation scam, a coordinated inauthentic network exploiting a real grievance, recycled "proof" video, unconfirmed casualty figures, and journalist emails plus a press conference.
+
+### Scenario format additions (step 3)
+
+- `replyDeadlineMin` on EMAIL injects: minutes after release by which the journalist wants an answer.
+- `press` on PRESS injects: `attendees` (persona keys) and scripted `questions` (`persona`, `en`, `zh-TW`) used when Claude is unavailable.
+
+## Video avatars
+
+The press room ships with a free, built-in animated avatar (`src/components/media/JournalistAvatar.tsx`) and the browser's own voices. A commercial real-time avatar service (for example a face-only, bring-your-own-LLM API) can replace it behind the same component, with Claude still writing the questions.
 
 ## Tech
 
