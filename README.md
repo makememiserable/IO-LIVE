@@ -11,7 +11,8 @@ A reusable, bilingual (English / Traditional Chinese, zh-TW) platform for **info
 | 1 | Foundation: app skeleton, roles, bilingual UI, scenario data model, sample typhoon scenario | ✅ Done |
 | 2 | Simulated social feed and white cell console (MSEL timeline, live injects, Claude-generated content) | ✅ Done |
 | 3 | Journalist channels: email inbox with AI journalists, AI video press conference | ✅ Done |
-| 4 | Evaluation, after-action review export, hosting | Next |
+| 4 | Mis/disinformation: white cell photo and video injects, detection, verification and counter-messaging | ✅ Done |
+| 5 | Evaluation, after-action review export, hosting | Next |
 
 ## Roles
 
@@ -46,6 +47,9 @@ Demo accounts (password is `SEED_PASSWORD`, default `exercise`): `admin`, `contr
 5. **Media inbox.** EMAIL injects arrive in the trainees' inbox with the journalist's deadline. When the team replies, Claude answers as the journalist (up to 3 follow-ups per thread). The white cell chooses whether these replies go out automatically, wait for review, or are switched off, and can write as any journalist at any time.
 6. **Press conference.** A PRESS inject opens the press room. The spokesperson gives an opening statement, then AI journalists ask questions aloud (browser text-to-speech) on animated video tiles; the spokesperson answers by voice (browser speech recognition) or typing. Claude picks who asks next and follows up on weak answers; without Claude the scenario's scripted questions are used. Controllers can queue their own questions, which are asked next. The full transcript is kept.
 
+7. **Mis/disinformation.** The white cell's **Disinformation** tab injects false or misleading posts with photos and video (upload JPG, PNG, WebP, GIF, MP4, MOV or WebM; up to 4 per post, one video). A post can come from a persona, a new account, or an impersonation of a real account, and carries private metadata: type (mis/dis/mal-information), technique, the truth, a narrative and how hard it is amplified. Controllers can add bot reposts, change amplification and act as the platform (label, remove, decide reports and context notes), or leave the platform on **Auto**.
+8. Trainees find these posts on their own: nothing marks them in the feed. They open **Assess** on any post to check the account, reverse-search or inspect a photo or video, record a verdict with confidence and harm, then respond: a counter quote or reply, a proposed context note, or a platform report. The **Monitor** tab tracks the team's open cases. The white cell's tracker shows reach over time, time to detect and to counter, whether each verdict was right, and how much the team slowed the spread.
+
 The clock and timed injects need no background worker: each poll from an open trainee or console page advances them.
 
 ## Scenario packages
@@ -65,16 +69,28 @@ A package contains:
 
 All trainee-facing text is required in both `en` and `zh-TW`. The schema lives in `src/lib/scenario-schema.ts`; it also checks persona and objective references, duplicate serials and timing.
 
-A scenario that has been used by an exercise is never overwritten on re-import. Give a new edition a new slug.
+A scenario that has been used by an exercise is never overwritten on re-import. Raise its `version` for a new edition: the old edition is kept for past exercises (as `slug@oldversion`, hidden from the new-exercise list) and the new one is imported.
 
 ### Included scenario
 
-`typhoon-kestrel-east-coast`: Typhoon Kestrel (fictional) makes landfall near Hualien. 72 scenario hours, 21 injects, 14 personas, covering public safety messaging, a reservoir rumor, influencer amplification, a donation scam, a coordinated inauthentic network exploiting a real grievance, recycled "proof" video, unconfirmed casualty figures, and journalist emails plus a press conference.
+`typhoon-kestrel-east-coast` (v2.0.0): Typhoon Kestrel (fictional) makes landfall near Hualien. 72 scenario hours, 35 injects, 23 personas, covering public safety messaging, a reservoir rumor, influencer amplification, a donation scam, a coordinated inauthentic network exploiting a real grievance, recycled "proof" video, unconfirmed casualty figures, and journalist emails plus a press conference.
+
+Version 2 adds a disinformation thread drawn from research on past Taiwan disasters: roughly 70% domestic or opportunistic and 30% foreign malign influence. It includes a fake closure notice, recycled foreign flood video, a barrier-lake burst chat forward, a copy-pasted rescue plea, a "mainland offered rescue, the government refused" narrative that moves from one post to a state outlet to local TV, harassment of a named official, a diplomat's "Taiwan, China" message, a real failure inflated into a "man-made disaster", donation and volunteer scams, and forward-looking AI image, AI video and deepfake voice injects.
+
+The sample photos and videos in `scenarios/typhoon-kestrel-east-coast/media/` are stylized stand-ins, each watermarked EXERCISE. Controllers can upload more realistic material during an exercise, or replace the files and raise the version.
 
 ### Scenario format additions (step 3)
 
 - `replyDeadlineMin` on EMAIL injects: minutes after release by which the journalist wants an answer.
 - `press` on PRESS injects: `attendees` (persona keys) and scripted `questions` (`persona`, `en`, `zh-TW`) used when Claude is unavailable.
+
+### Scenario format additions (step 4)
+
+- `joined` on personas (`YYYY-MM`): account creation date shown to trainees who check the account.
+- `media` on FEED injects: up to 4 files from the package's `media/` folder, each with bilingual `alt` text and optional `clues` (`reverse`, `metadata`, `forensic`) that trainees uncover when they verify it.
+- `disinfo` on FEED injects: `type` (`MIS`, `DIS`, `MAL`), `technique`, bilingual `truth`, `amplification` (`NONE` to `VIRAL`), `narrative`, and `copies` (0 to 20 copy-paste posts from new accounts).
+
+Uploaded files are stored in `STORAGE_DIR` (default `./storage`, not committed). Back it up with the database.
 
 ## Press room voices
 

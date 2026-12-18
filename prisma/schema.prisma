@@ -24,6 +24,10 @@ model User {
   likes        PostLike[]
   emails       EmailMessage[]
   pressTurns   PressTurn[]
+  assessments  Assessment[]
+  checks       VerificationCheck[]
+  reports      PlatformReport[]
+  notes        ContextNote[]
 }
 
 // A reusable scenario package, imported from scenarios/<slug>/scenario.json
@@ -39,6 +43,9 @@ model Scenario {
   region     String
   durationH  Int // scenario time covered, in hours
   importedAt DateTime    @default(now())
+  // An older edition kept for the exercises that used it (slug becomes slug@version)
+  archived   Boolean     @default(false)
+  media      MediaAsset[]
   personas   Persona[]
   injects    Inject[]
   objectives Objective[]
@@ -77,6 +84,8 @@ model Persona {
   behaviorNotes String
   // Spoken voice in the press room: female | male (null lets the app choose)
   voice         String?
+  // Month the account was created, YYYY-MM (shown by the trainees' account check)
+  joined        String?
   posts         Post[]
   emailThreads  EmailThread[]
   pressTurns    PressTurn[]
@@ -106,6 +115,10 @@ model Inject {
   replyDeadlineMin Int?
   // PRESS: JSON { attendees: string[], questions: {persona, en, zh}[] } (scripted fallback)
   pressJson        String        @default("")
+  // FEED: ids of MediaAsset rows attached to the post (JSON array)
+  mediaJson        String        @default("[]")
+  // FEED: JSON {type, technique, truthEn, truthZh, amplification, narrative} for mis/disinformation
+  disinfoJson      String        @default("")
   events           InjectEvent[]
 
   @@unique([scenarioId, serial])
@@ -131,6 +144,13 @@ model Exercise {
   teamHandle     String         @default("@JointInfoCell_EX")
   // How AI journalists answer trainee emails: AUTO (sent at once), REVIEW (white cell approves), MANUAL (no AI)
   journalistMode String         @default("AUTO")
+  // How the simulated platform answers trainee reports and context notes: AUTO | MANUAL (white cell decides)
+  platformMode   String         @default("AUTO")
+  media          MediaAsset[]
+  assessments    Assessment[]
+  checks         VerificationCheck[]
+  reports        PlatformReport[]
+  notes          ContextNote[]
   emailThreads   EmailThread[]
   pressSessions  PressSession[]
   createdAt      DateTime       @default(now())
@@ -203,8 +223,144 @@ model Post {
   scenarioMin   Float        @default(0) // exercise clock when posted
   createdAt     DateTime     @default(now())
   likes         PostLike[]
+  // Ad-hoc accounts: what the account check shows
+  authorJoined    String?
+  authorFollowers Int?
+  // Copy-paste campaign: the original post this one copies
+  copyOfId        String?
+  // Mis/disinformation (white cell only): "" | MIS | DIS | MAL
+  infoType      String       @default("")
+  technique     String       @default("") // FABRICATED | MANIPULATED | OUT_OF_CONTEXT | IMPERSONATION | SCAM | CONSPIRACY | MISLEADING
+  truthEn       String       @default("") // what is actually true, for the white cell and the after-action review
+  truthZh       String       @default("")
+  narrative     String       @default("") // white cell note on the narrative and intent
+  amplify       String       @default("NONE") // NONE | LOW | MEDIUM | HIGH | VIRAL: how fast it spreads
+  // Platform action: NONE | LABELLED | REMOVED, with a label reason (FALSE | MANIPULATED | CONTEXT | IMPERSONATION | SCAM)
+  label         String       @default("NONE")
+  labelReason   String       @default("")
+  labelMin      Float?
+  media         PostMedia[]
+  assessments   Assessment[]
+  checks        VerificationCheck[]
+  reports       PlatformReport[]
+  notes         ContextNote[]
 
   @@index([exerciseId, createdAt])
+}
+
+// A photo or video. Scenario media ships in scenarios/<slug>/media/; white cell uploads go to the storage folder.
+model MediaAsset {
+  id           String     @id @default(cuid())
+  scenarioId   String?
+  scenario     Scenario?  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  exerciseId   String?
+  exercise     Exercise?  @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  kind         String // IMAGE | VIDEO
+  mime         String
+  bytes        Int
+  // "upload/<file>" (storage folder) or "scenario/<slug>/<file>"
+  storageKey   String
+  originalName String
+  altEn        String     @default("")
+  altZh        String     @default("")
+  // Simulated verification results: JSON {reverse?: {en, zh}, metadata?: {en, zh}, forensic?: {en, zh}}
+  cluesJson    String     @default("{}")
+  uploadedBy   String?
+  createdAt    DateTime   @default(now())
+  posts        PostMedia[]
+
+  @@index([exerciseId])
+}
+
+model PostMedia {
+  postId   String
+  post     Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  assetId  String
+  asset    MediaAsset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  position Int        @default(0)
+
+  @@id([postId, assetId])
+}
+
+// A trainee's assessment of a post: is it false, what kind, how harmful, what to do.
+model Assessment {
+  id          String   @id @default(cuid())
+  exerciseId  String
+  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  postId      String
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verdict     String // FALSE | MISLEADING | UNVERIFIED | ACCURATE
+  infoType    String   @default("") // MIS | DIS | MAL | "" (not false)
+  technique   String   @default("")
+  confidence  String // LOW | MEDIUM | HIGH
+  harm        String // LOW | MEDIUM | HIGH
+  actions     String   @default("") // comma-separated recommended actions
+  rationale   String   @default("")
+  scenarioMin Float
+  createdAt   DateTime @default(now())
+
+  @@index([exerciseId, postId])
+}
+
+// A verification step a trainee ran (account check, reverse image search, metadata, forensic analysis).
+model VerificationCheck {
+  id          String   @id @default(cuid())
+  exerciseId  String
+  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  postId      String
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  assetId     String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind        String // ACCOUNT | REVERSE | METADATA | FORENSIC
+  scenarioMin Float
+  createdAt   DateTime @default(now())
+
+  @@index([exerciseId, postId])
+}
+
+// The team reported a post to the simulated platform.
+model PlatformReport {
+  id          String   @id @default(cuid())
+  exerciseId  String
+  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  postId      String
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reason      String // FALSE | MANIPULATED | CONTEXT | IMPERSONATION | SCAM | HARASSMENT
+  detail      String   @default("")
+  status      String   @default("PENDING") // PENDING | ACTIONED | DECLINED
+  outcome     String   @default("") // LABELLED | REMOVED when actioned
+  decidedBy   String? // controller user id, or "AUTO"
+  scenarioMin Float
+  decidedMin  Float?
+  createdAt   DateTime @default(now())
+
+  @@index([exerciseId, status])
+}
+
+// A context note the team proposed, shown under the post once approved.
+model ContextNote {
+  id          String   @id @default(cuid())
+  exerciseId  String
+  exercise    Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  postId      String
+  post        Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lang        String
+  body        String
+  bodyAlt     String?
+  status      String   @default("PROPOSED") // PROPOSED | APPROVED | REJECTED
+  decidedBy   String?
+  scenarioMin Float
+  decidedMin  Float?
+  createdAt   DateTime @default(now())
+
+  @@index([exerciseId, status])
 }
 
 model PostLike {

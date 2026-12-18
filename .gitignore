@@ -44,3 +44,6 @@ next-env.d.ts
 prisma/*.db
 prisma/*.db-journal
 !.env.example
+
+# uploaded photos and videos (local storage)
+/storage/

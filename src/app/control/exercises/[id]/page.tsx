@@ -6,6 +6,7 @@ import { getMediaState } from "@/lib/media";
 import { claudeConfigured } from "@/lib/claude";
 import { AppShell } from "@/components/AppShell";
 import { Console } from "@/components/console/Console";
+import { parseDisinfo } from "@/lib/exercise";
 
 export default async function ExerciseConsolePage({ params }: { params: Promise<{ id: string }> }) {
   const session = await requireRole("CONTROLLER", "ADMIN");
@@ -21,6 +22,7 @@ export default async function ExerciseConsolePage({ params }: { params: Promise<
     id: i.id, serial: i.serial, offsetMin: i.offsetMin, phase: i.phase, channel: i.channel, personaKey: i.personaKey,
     subjectEn: i.subjectEn, subjectZh: i.subjectZh, contentEn: i.contentEn, contentZh: i.contentZh,
     expectedActionEn: i.expectedActionEn, expectedActionZh: i.expectedActionZh, controllerNotes: i.controllerNotes,
+    disinfo: parseDisinfo(i.disinfoJson), mediaCount: (JSON.parse(i.mediaJson || "[]") as string[]).length,
   }));
   const personas = ex.scenario.personas.map((p) => ({ id: p.id, key: p.key, handle: p.handle, nameEn: p.nameEn, nameZh: p.nameZh, kind: p.kind, primaryLang: p.primaryLang }));
   return (

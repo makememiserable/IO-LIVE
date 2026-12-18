@@ -12,6 +12,8 @@ export type ConsoleInject = {
   expectedActionEn: string;
   expectedActionZh: string;
   controllerNotes: string;
+  disinfo: { type: string; technique: string; truthEn: string; truthZh: string; amplification: string } | null;
+  mediaCount: number;
 };
 
 export type ConsolePersona = {

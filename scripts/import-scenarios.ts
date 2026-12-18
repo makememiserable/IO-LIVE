@@ -12,7 +12,7 @@ async function main() {
       continue;
     }
     const r = await importScenario(db, result.data);
-    console.log(r.skipped ? `SKIP ${r.slug}: ${r.reason}` : `IMPORTED ${r.slug}`);
+    console.log(r.skipped ? `SKIP ${r.slug}: ${r.reason}` : `IMPORTED ${r.slug}${r.archived ? ` (older edition kept as ${r.archived})` : ""}`);
   }
   if (failed) process.exitCode = 1;
 }

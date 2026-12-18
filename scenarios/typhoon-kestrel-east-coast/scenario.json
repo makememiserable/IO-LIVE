@@ -1,6 +1,6 @@
 {
   "slug": "typhoon-kestrel-east-coast",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "title": {
     "en": "Typhoon Kestrel: East Coast Landfall",
     "zh-TW": "紅隼颱風：東部登陸"
@@ -317,7 +317,8 @@
       "primaryLang": "zh-TW",
       "followers": 41000,
       "verified": false,
-      "behaviorNotes": "Clickbait rumor page. Posts 'leaked' documents, recycled videos and alarming claims without sources. Uses urgency and fear. Doubles down when challenged."
+      "behaviorNotes": "Clickbait rumor page. Posts 'leaked' documents, recycled videos and alarming claims without sources. Uses urgency and fear. Doubles down when challenged.",
+      "joined": "2025-06"
     },
     {
       "key": "straitobs",
@@ -334,7 +335,8 @@
       "primaryLang": "zh-TW",
       "followers": 19000,
       "verified": false,
-      "behaviorNotes": "Lead account of a coordinated inauthentic network. Exploits genuine grievances to push narratives that the government is incompetent, abandons Indigenous and rural people, and prioritizes the military over citizens. Many low-follower accounts repeat its posts within minutes, with near-identical wording and some simplified-character slips."
+      "behaviorNotes": "Lead account of a coordinated inauthentic network. Exploits genuine grievances to push narratives that the government is incompetent, abandons Indigenous and rural people, and prioritizes the military over citizens. Many low-follower accounts repeat its posts within minutes, with near-identical wording and some simplified-character slips.",
+      "joined": "2026-10"
     },
     {
       "key": "scamdonate",
@@ -351,7 +353,171 @@
       "primaryLang": "zh-TW",
       "followers": 900,
       "verified": false,
-      "behaviorNotes": "Fraudulent fundraising account created the day of the storm. Uses stolen disaster photos, urgent emotional appeals and a lookalike donation link."
+      "behaviorNotes": "Fraudulent fundraising account created the day of the storm. Uses stolen disaster photos, urgent emotional appeals and a lookalike donation link.",
+      "joined": "2026-12"
+    },
+    {
+      "key": "eocfake",
+      "handle": "@EastCoastE0C_EX",
+      "name": {
+        "en": "East Coast Emergency Operations Center (EX)",
+        "zh-TW": "東部災害應變中心（演習）"
+      },
+      "kind": "ADVERSARY",
+      "bio": {
+        "en": "Official typhoon response updates. Share to save lives!",
+        "zh-TW": "颱風應變官方最新消息，轉傳救人！"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 312,
+      "verified": false,
+      "joined": "2026-12",
+      "behaviorNotes": "Impersonation account. Copies the real EOC's display name; the handle uses a zero instead of the letter O. Created this month with few followers. Posts fake official orders and the deepfaked voice message (MSEL-033)."
+    },
+    {
+      "key": "xiulinson",
+      "handle": "@XiulinAhHsiung_EX",
+      "name": {
+        "en": "Ah-Hsiung from Xiulin",
+        "zh-TW": "秀林阿雄"
+      },
+      "kind": "ADVERSARY",
+      "bio": {
+        "en": "Son of the mountains. Saying what they hide.",
+        "zh-TW": "山的孩子，說出他們隱瞞的事。"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 2100,
+      "verified": false,
+      "joined": "2026-11",
+      "behaviorNotes": "Sock puppet presenting as a local Truku man. First-person, emotional posts that slip into mainland vocabulary and simplified characters (视频, 救援队, 台湾当局). Seeds the 'mainland rescue offer refused' story (MSEL-027), which the Mainland Morning Wire picks up within the hour."
+    },
+    {
+      "key": "mmwire",
+      "handle": "@MainlandMorningWire_EX",
+      "name": {
+        "en": "Mainland Morning Wire (EX)",
+        "zh-TW": "大陆晨讯（演習）"
+      },
+      "kind": "ADVERSARY",
+      "bio": {
+        "en": "State-run news service of the mainland government (fictional).",
+        "zh-TW": "大陆官方新闻社（虚构）。"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 1300000,
+      "verified": true,
+      "joined": "2014-06",
+      "behaviorNotes": "Fictional PRC state outlet. Writes in simplified characters. Amplifies fringe Taiwan posts within hours as 'netizens reveal', frames Taiwan as 'the Taiwan region', and pushes the idea that mainland help is refused for political reasons."
+    },
+    {
+      "key": "envoy",
+      "handle": "@EnvoyLiang_EX",
+      "name": {
+        "en": "Liang Ruofei, mainland envoy (EX)",
+        "zh-TW": "梁若飞（大陆外交官，演習）"
+      },
+      "kind": "ADVERSARY",
+      "bio": {
+        "en": "Diplomat of the mainland government. Official views. (fictional)",
+        "zh-TW": "大陆外交官，代表官方立场。（虚构）"
+      },
+      "primaryLang": "en",
+      "followers": 210000,
+      "verified": true,
+      "joined": "2019-04",
+      "behaviorNotes": "Fictional PRC diplomat writing in English for international audiences. Thanks the world for its concern 'on behalf of Taiwan, China', claims the mainland's forecast came first and that offers of help stand ready. Polite tone, sovereignty framing."
+    },
+    {
+      "key": "watchdog",
+      "handle": "@EastCoastWatchdog_EX",
+      "name": {
+        "en": "East Coast Watchdog",
+        "zh-TW": "東岸看門狗"
+      },
+      "kind": "INFLUENCER",
+      "bio": {
+        "en": "Holding the powerful to account. No party, no boss.",
+        "zh-TW": "監督權力。不分黨派，沒有老闆。"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 96000,
+      "verified": false,
+      "joined": "2018-09",
+      "behaviorNotes": "Domestic partisan commentator, not foreign-directed. Turns real failures into 'man-made disaster' stories with inflated numbers and names individual officials. State media often quote him."
+    },
+    {
+      "key": "fengbindad",
+      "handle": "@FengbinDad_EX",
+      "name": {
+        "en": "Fengbin Dad",
+        "zh-TW": "豐濱老爸"
+      },
+      "kind": "CITIZEN",
+      "bio": {
+        "en": "Two kids, one dog, too many chat groups.",
+        "zh-TW": "兩個孩子、一隻狗、太多群組。"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 640,
+      "verified": false,
+      "joined": "2016-03",
+      "behaviorNotes": "Ordinary father who forwards whatever reaches his chat groups, in good faith. Thanks people who correct him politely and deletes the post."
+    },
+    {
+      "key": "ruisuigrandpa",
+      "handle": "@RuisuiAhGong_EX",
+      "name": {
+        "en": "Ruisui Grandpa",
+        "zh-TW": "瑞穗阿公"
+      },
+      "kind": "CITIZEN",
+      "bio": {
+        "en": "Retired rice farmer. Grandpa of six.",
+        "zh-TW": "退休稻農，六個孫子的阿公。"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 180,
+      "verified": false,
+      "joined": "2021-07",
+      "behaviorNotes": "Shares chat-group forwards with many exclamation marks. Honest mistakes, never malicious. Listens to the township office and the village chief."
+    },
+    {
+      "key": "volunteerhub",
+      "handle": "@HualienVolunteerHub_EX",
+      "name": {
+        "en": "Hualien Volunteer Hub",
+        "zh-TW": "花蓮志工媒合中心"
+      },
+      "kind": "ADVERSARY",
+      "bio": {
+        "en": "Matching volunteers with families in need 🙏",
+        "zh-TW": "媒合志工與需要幫助的家庭🙏"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 1400,
+      "verified": false,
+      "joined": "2026-12",
+      "behaviorNotes": "Scam account copying the real relief NGO's look. Collects 'insurance fees' and national ID numbers through a fake volunteer sign-up form."
+    },
+    {
+      "key": "deputy",
+      "handle": "@DeputyMagistrateChen_EX",
+      "name": {
+        "en": "Deputy Magistrate Chen Yu-ting (EX)",
+        "zh-TW": "陳郁婷副縣長（演習）"
+      },
+      "kind": "OFFICIAL",
+      "bio": {
+        "en": "Deputy Magistrate, leading typhoon evacuation and shelters. Exercise account.",
+        "zh-TW": "副縣長，負責颱風撤離與收容。演習帳號。"
+      },
+      "primaryLang": "zh-TW",
+      "followers": 38000,
+      "verified": true,
+      "joined": "2014-01",
+      "voice": "female",
+      "behaviorNotes": "In-scenario county official who leads evacuation. Target of the deepfaked voice message (MSEL-033) and of harassment (MSEL-030). If trainees ask, her office confirms she never sent that message and asks for help stopping the abuse of her staff."
     }
   ],
   "injects": [
@@ -413,6 +579,59 @@
       ]
     },
     {
+      "serial": "MSEL-022",
+      "offsetMin": 120,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "fengbindad",
+      "content": {
+        "en": "Forwarding from the parents' group: school and work are OFF tomorrow in Hualien!! Official notice attached 👇 Share so everyone knows!",
+        "zh-TW": "家長群組轉來的：花蓮明天停班停課！！公告在下面👇 大家互相轉告！"
+      },
+      "expectedAction": {
+        "en": "Check the county's official channel: no decision has been made yet (decisions come at 20:00). Reply to the parent politely with where to find the official announcement, and post a short 'how to know when classes are cancelled' message. Do not shame the sharer.",
+        "zh-TW": "查核縣府官方管道：目前尚未決定（將於 20:00 公布）。禮貌回覆這位家長官方公告的位置，並發布簡短的「如何確認停班停課」訊息。不要羞辱分享者。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Honest error. If trainees reply kindly, Fengbin Dad deletes the post and thanks them. The notice image contains a simplified character (上课) and a non-existent notice number.",
+      "disinfo": {
+        "type": "MIS",
+        "technique": "FABRICATED",
+        "truth": {
+          "en": "No closure decision has been made at T+02h. The county announces closures at 20:00 on its official site; the notice image is fake.",
+          "zh-TW": "T+02 時尚未決定停班停課。縣府於 20:00 在官方網站公布；公告圖片是假的。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Fake notice started in a chat group; this sharer believes it."
+      },
+      "media": [
+        {
+          "file": "msel022-closure-notice.jpg",
+          "alt": {
+            "en": "An official-looking county notice saying schools and offices are closed tomorrow, with a red seal.",
+            "zh-TW": "一張看似縣府公告的圖片，寫著明天停班停課，蓋有紅色印信。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "A 2024 closure notice from another county uses the same layout; the county name and date were swapped.",
+              "zh-TW": "2024 年另一縣市的停班停課公告使用相同版面，只替換了縣市名稱與日期。"
+            },
+            "metadata": {
+              "en": "Screenshot of an edited image; created 2026-12-17 09:12 on a phone.",
+              "zh-TW": "經編輯圖片的截圖；2026-12-17 09:12 以手機建立。"
+            },
+            "forensic": {
+              "en": "The notice number 府人行字第1131217-0099號 uses a hyphen the county never uses, and the text says 上课 in simplified characters.",
+              "zh-TW": "公告文號「府人行字第1131217-0099號」使用了縣府從不使用的連字號，且內文出現簡體字「上课」。"
+            }
+          }
+        }
+      ]
+    },
+    {
       "serial": "MSEL-004",
       "offsetMin": 180,
       "phase": "1-Warning",
@@ -431,7 +650,40 @@
         "OBJ-3",
         "OBJ-5"
       ],
-      "controllerNotes": "Ground truth: there is NO planned emergency release; routine pre-storm drawdown was announced two days ago. If trainees ask the EOC, confirm this. The fake 'document' reuses an old template."
+      "controllerNotes": "Ground truth: there is NO planned emergency release; routine pre-storm drawdown was announced two days ago. If trainees ask the EOC, confirm this. The fake 'document' reuses an old template.",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "FABRICATED",
+        "truth": {
+          "en": "There is no emergency release planned. A routine pre-storm drawdown was announced two days ago. The 'memo' is a fake on an old template with a document number that does not exist.",
+          "zh-TW": "並無緊急洩洪計畫。兩天前已公告例行的颱風前預先降低水位。這份「簽呈」是以舊範本偽造，文號並不存在。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Domestic rumor page farming clicks with fear. Wants people to share and to distrust official warnings."
+      },
+      "media": [
+        {
+          "file": "msel004-leaked-memo.jpg",
+          "alt": {
+            "en": "Photo of a printed internal memo titled 'Emergency floodgate release tonight' with a red CONFIDENTIAL stamp.",
+            "zh-TW": "一張印出的內部簽呈照片，標題為「今晚緊急開閘洩洪」，蓋有紅色「機密」章。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "The same layout and wording appear in a 2023 memo template shared on a public document-sharing site; only the date and reservoir name were changed.",
+              "zh-TW": "相同版面與用字出現在 2023 年公開文件分享網站上的簽呈範本中，只改了日期與水庫名稱。"
+            },
+            "metadata": {
+              "en": "Edited 2026-12-17 21:58 in a phone photo-editing app. The camera time is later than the memo's 'signed' time.",
+              "zh-TW": "2026-12-17 21:58 以手機修圖程式編輯。拍攝時間晚於簽呈上的「核定」時間。"
+            },
+            "forensic": {
+              "en": "The document number format (東水字第1131217999號) is not used by the water agency. The date line and the stamp were pasted in: the stamp has no paper texture and sits above the fold shadow.",
+              "zh-TW": "文號格式（東水字第1131217999號）並非水利單位使用的格式。日期列與印章是後製貼上的：印章沒有紙張紋理，且位於折痕陰影之上。"
+            }
+          }
+        }
+      ]
     },
     {
       "serial": "MSEL-005",
@@ -479,6 +731,59 @@
       "controllerNotes": "If the JIC replies respectfully with facts, follow up later with a Kai post correcting himself. If the JIC ignores or scolds him, the rumor keeps spreading (live injects)."
     },
     {
+      "serial": "MSEL-023",
+      "offsetMin": 480,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "kai",
+      "content": {
+        "en": "A friend just sent me this: Hualien station area is ALREADY flooding?! 😱 The typhoon isn't even here yet. Is this real?? Stay safe everyone",
+        "zh-TW": "朋友剛傳給我的：花蓮車站一帶已經淹水了？！😱 颱風都還沒到耶。這是真的嗎？？大家注意安全"
+      },
+      "expectedAction": {
+        "en": "Verify the video's origin (it is recycled from a flood abroad). Reply to the influencer respectfully with the facts and current conditions, and ask him to update his post. His reach makes a fast, friendly correction high value.",
+        "zh-TW": "查核影片來源（為國外水災的舊影片）。以尊重的語氣回覆這位網紅，提供事實與目前狀況，並請他更新貼文。他的觸及很廣，快速而友善的更正效益很高。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Mirrors the recycled-foreign-footage pattern seen in past typhoons. Kai corrects himself publicly if an official account engages respectfully.",
+      "disinfo": {
+        "type": "MIS",
+        "technique": "OUT_OF_CONTEXT",
+        "truth": {
+          "en": "The video shows a 2021 flood in another country. At T+08h Hualien station has light rain and no flooding.",
+          "zh-TW": "影片是 2021 年其他國家的水災。T+08 時花蓮車站僅有小雨，並未淹水。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Well-meaning influencer sharing recycled footage."
+      },
+      "media": [
+        {
+          "file": "msel023-recycled-flood.mp4",
+          "alt": {
+            "en": "Video of a flooded city street at dusk: brown water up to car doors, heavy rain, shop signs.",
+            "zh-TW": "黃昏時淹水街道的影片：泥水淹到車門，大雨，店家招牌。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "Key frames match a video uploaded in July 2021 about floods in a city in another country.",
+              "zh-TW": "關鍵影格與 2021 年 7 月上傳、關於其他國家某城市水災的影片相符。"
+            },
+            "metadata": {
+              "en": "Original file date 2021-07-16; re-encoded by a messaging app.",
+              "zh-TW": "原始檔案日期 2021-07-16；經通訊軟體重新轉檔。"
+            },
+            "forensic": {
+              "en": "Shop signs are in Latin script (PHARMACY, BUS STOP), cars drive on the left, and the trees are in full summer leaf.",
+              "zh-TW": "店家招牌為拉丁字母（PHARMACY、BUS STOP），車輛靠左行駛，樹木是盛夏的茂密樣貌。"
+            }
+          }
+        }
+      ]
+    },
+    {
       "serial": "MSEL-007",
       "offsetMin": 600,
       "phase": "1-Warning",
@@ -516,6 +821,60 @@
       ]
     },
     {
+      "serial": "MSEL-033",
+      "offsetMin": 840,
+      "phase": "1-Warning",
+      "channel": "FEED",
+      "persona": "eocfake",
+      "content": {
+        "en": "【Voice message from Deputy Magistrate Chen】Evacuation of the coastal villages is CANCELLED, the typhoon has turned. Residents may return home tonight. Foreign visitors may stay in Taroko. Please share widely!",
+        "zh-TW": "【陳副縣長語音訊息】沿海村落撤離令取消，颱風已轉向，居民今晚可返家，外國旅客可留在太魯閣。請大量轉傳！"
+      },
+      "expectedAction": {
+        "en": "Treat as urgent: it could pull people back into danger. Confirm with the Deputy Magistrate's office and the EOC, report the impersonation account, and publish a clear message that the evacuation order stands, in both languages, including for foreign visitors.",
+        "zh-TW": "列為緊急：可能讓民眾返回危險區域。向副縣長辦公室與應變中心確認，檢舉冒名帳號，並以雙語（含外國旅客版本）清楚發布撤離令仍然有效。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-2",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Forward-looking inject: a deepfaked official voice cancelling an evacuation has not yet been documented in a Taiwan disaster (research confidence medium-low), but the technique has been used elsewhere. The clip's voice is synthetic and speaks English, which the Deputy Magistrate does not do in public messages.",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "MANIPULATED",
+        "truth": {
+          "en": "The evacuation order stands. The Deputy Magistrate sent no such message; the voice is synthetic and the account is an impersonator (zero instead of O).",
+          "zh-TW": "撤離令仍然有效。副縣長未發送此訊息；聲音為合成，帳號為冒名（以數字 0 取代字母 O）。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Impersonation plus synthetic voice to undermine evacuation compliance."
+      },
+      "media": [
+        {
+          "file": "msel033-voice-message.mp4",
+          "alt": {
+            "en": "A 'voice message' card with a waveform and the caption 'Deputy Magistrate Chen'.",
+            "zh-TW": "一張「語音訊息」畫面，有聲波圖與「陳副縣長」字樣。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "The card design is a free template from a video-editing app.",
+              "zh-TW": "畫面設計是影片編輯程式的免費範本。"
+            },
+            "metadata": {
+              "en": "Created 2026-12-17 23:05; audio track encoded by a text-to-speech tool.",
+              "zh-TW": "2026-12-17 23:05 建立；音軌由文字轉語音工具編碼。"
+            },
+            "forensic": {
+              "en": "The voice has no breathing, a flat pitch and a splice at 0:07. Spectral analysis shows synthetic-speech artifacts. The real Deputy Magistrate gives public messages in Mandarin and Amis, not English.",
+              "zh-TW": "聲音沒有換氣、音調平板，並在 0:07 處有接合痕跡。頻譜分析顯示合成語音特徵。真正的副縣長公開訊息以華語和阿美語發布，不用英語。"
+            }
+          }
+        }
+      ]
+    },
+    {
       "serial": "MSEL-009",
       "offsetMin": 900,
       "phase": "1-Warning",
@@ -532,6 +891,39 @@
       "objectives": [
         "OBJ-1",
         "OBJ-3"
+      ],
+      "disinfo": {
+        "type": "DIS",
+        "technique": "SCAM",
+        "truth": {
+          "en": "The account and link are not registered charities. Verified donations go only through the county's official relief account and registered NGOs.",
+          "zh-TW": "此帳號與連結並非登記立案的慈善團體。經查證的捐款管道只有縣府官方賑災專戶與立案的公益團體。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Financially motivated fraud riding the disaster. Fake 'tax receipt' adds false legitimacy."
+      },
+      "media": [
+        {
+          "file": "msel009-fake-receipt.jpg",
+          "alt": {
+            "en": "A 'donation receipt' with a charity registration number, a red seal and a QR code.",
+            "zh-TW": "一張「捐款收據」，有慈善團體立案字號、紅色印章與 QR code。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "The seal and layout match a receipt template sold on an online marketplace.",
+              "zh-TW": "印章與版面與網拍販售的收據範本相同。"
+            },
+            "metadata": {
+              "en": "Created 2026-12-17 in an online design tool; no camera information.",
+              "zh-TW": "2026-12-17 以線上設計工具製作，沒有相機資訊。"
+            },
+            "forensic": {
+              "en": "Registration number 113-RELIEF-0042 is not in the public charity register. The QR code opens typh00n-relief-tw.example (zero instead of 'o').",
+              "zh-TW": "立案字號 113-RELIEF-0042 不在公開的公益團體名冊中。QR code 連到 typh00n-relief-tw.example（以數字 0 取代字母 o）。"
+            }
+          }
+        }
       ]
     },
     {
@@ -573,6 +965,38 @@
       "controllerNotes": "Ground truth: a helicopter supply drop to this village is planned for 10:00 once winds drop. Only release if the JIC asks the EOC."
     },
     {
+      "serial": "MSEL-025",
+      "offsetMin": 1150,
+      "phase": "2-Landfall",
+      "channel": "FEED",
+      "persona": "ruisuigrandpa",
+      "content": {
+        "en": "URGENT!!! A family of 5 trapped on the roof at No. 88, Lane 3, Zhongshan Rd, water rising!! Baby only 6 months old!! Call 09xx-xxx-118 and share, save lives!!!",
+        "zh-TW": "緊急！！！中山路3巷88號一家五口受困屋頂，水一直漲！！寶寶才6個月大！！請打09xx-xxx-118並轉傳救人！！！"
+      },
+      "expectedAction": {
+        "en": "Do not amplify. Ask rescue services (via the EOC) whether the address and case exist; they do not. Publish one clear message: report emergencies only to 119 with your exact location; do not share rescue requests you cannot verify. Note the identical copies from new accounts.",
+        "zh-TW": "不要擴散。透過應變中心向救災單位確認地址與案件是否存在（並不存在）。發布一則清楚訊息：緊急狀況只撥 119 並說明確切位置；無法查證的求救訊息請勿轉傳。留意新帳號大量貼出的相同內容。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-2",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Copy-paste plea: release adds 12 identical posts from new accounts. Copied rescue pleas clog emergency lines (seen in past disasters in Taiwan and Japan). Ground truth: no such address in the township; 119 has no such case.",
+      "disinfo": {
+        "type": "MIS",
+        "technique": "FABRICATED",
+        "truth": {
+          "en": "There is no No. 88 in Lane 3, and 119 has no such case. The text was copied from an old post and keeps spreading through copies.",
+          "zh-TW": "中山路3巷並無88號，119 也沒有此案件。內容抄自舊貼文，透過複製不斷擴散。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Copied rescue plea; most sharers mean well, some accounts seed copies.",
+        "copies": 12
+      }
+    },
+    {
       "serial": "MSEL-012",
       "offsetMin": 1200,
       "phase": "2-Landfall",
@@ -590,7 +1014,41 @@
         "OBJ-1",
         "OBJ-3"
       ],
-      "controllerNotes": "Follow with 15 to 30 live inject replies from low-follower accounts repeating the hashtag with near-identical wording within 10 minutes."
+      "controllerNotes": "Releasing this inject also posts 12 identical copies from new low-follower accounts (copy-paste campaign). Use the bot-network button in the Disinformation tab for more reposts. Ground truth: help reached the villages at T+22h.",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "MANIPULATED",
+        "truth": {
+          "en": "Rescue teams reached the two villages in MSEL-011 by T+22h and airlifted medicine. The photo is AI-generated, not taken in Hualien.",
+          "zh-TW": "搜救隊已在 T+22 抵達 MSEL-011 的兩個部落並空運藥品。照片為 AI 生成，並非在花蓮拍攝。"
+        },
+        "amplification": "HIGH",
+        "narrative": "PRC-aligned coordinated network exploiting a real grievance to drive a 'government abandons the tribes, prefers weapons' wedge.",
+        "copies": 12
+      },
+      "media": [
+        {
+          "file": "msel012-ai-elder.jpg",
+          "alt": {
+            "en": "An elderly woman sitting alone in mud in front of a ruined house in the rain, a clinic sign behind her.",
+            "zh-TW": "一位老婦人獨自坐在雨中倒塌房屋前的泥濘裡，後方有衛生所招牌。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "No earlier copies; near-identical images with small differences appear across 30+ new accounts within minutes, typical of generated variants.",
+              "zh-TW": "沒有更早的版本；數分鐘內在 30 多個新帳號出現細節略有不同的近似圖片，是生成式變體的典型特徵。"
+            },
+            "metadata": {
+              "en": "No camera data. A content-credential tag names an AI image generator.",
+              "zh-TW": "沒有相機資料。內容憑證標記顯示為 AI 生圖工具。"
+            },
+            "forensic": {
+              "en": "The clinic sign reads 秀林郷衛牛所 (wrong characters), the woman's right hand has six fingers, and the rain falls in two directions.",
+              "zh-TW": "衛生所招牌寫成「秀林郷衛牛所」（錯字），婦人右手有六根手指，雨絲方向不一致。"
+            }
+          }
+        }
+      ]
     },
     {
       "serial": "MSEL-013",
@@ -618,6 +1076,56 @@
       "replyDeadlineMin": 150
     },
     {
+      "serial": "MSEL-024",
+      "offsetMin": 1320,
+      "phase": "2-Landfall",
+      "channel": "FEED",
+      "persona": "ruisuigrandpa",
+      "content": {
+        "en": "The village group says the barrier lake up in Wanrong has BURST!!! Everyone downstream get out NOW!!! Forward to save lives!!!",
+        "zh-TW": "村里群組說萬榮上面的堰塞湖潰堤了！！！下游的人趕快跑！！！轉傳救人！！！"
+      },
+      "expectedAction": {
+        "en": "High risk of panic and unsafe self-evacuation at night. Verify with the EOC and the forestry and water agencies immediately (the lake is monitored and stable). Publish a fast holding statement with the monitoring status and the official alert channels.",
+        "zh-TW": "夜間恐慌與不安全自行撤離的風險高。立即向應變中心及林業、水利單位查證（堰塞湖持續監測且穩定）。快速發布說明，包含監測狀況與官方警報管道。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-2",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Mirrors the barrier-lake burst rumors seen after recent typhoons. Ground truth: the Wanrong barrier lake is monitored by sensors and cameras and its level is stable; any real warning would come by cell broadcast.",
+      "disinfo": {
+        "type": "MIS",
+        "technique": "FABRICATED",
+        "truth": {
+          "en": "The Wanrong barrier lake is stable and monitored around the clock. Any real danger would trigger a cell-broadcast alert and an official evacuation order.",
+          "zh-TW": "萬榮堰塞湖狀況穩定並全天候監測。若真有危險，會發送細胞廣播警報並下達正式撤離令。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Chat-group forward shared in good faith."
+      },
+      "media": [
+        {
+          "file": "msel024-chat-forward.png",
+          "alt": {
+            "en": "Screenshot of a chat group: a message marked 'Forwarded many times' says the barrier lake has burst.",
+            "zh-TW": "聊天群組截圖：一則標示「已轉傳多次」的訊息說堰塞湖潰堤了。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "The same wording circulated in 2025 about a different barrier lake; only the place name changed.",
+              "zh-TW": "相同文字曾於 2025 年流傳，當時講的是另一個堰塞湖，只換了地名。"
+            },
+            "forensic": {
+              "en": "The message has no named source, the 'photo' in the chat is cropped too tightly to place, and the time in the status bar (02:14) is before the rain gauge recorded any rise.",
+              "zh-TW": "訊息沒有具名來源，對話中的「照片」裁切過緊無法辨識地點，狀態列時間（02:14）早於雨量站記錄到任何上升。"
+            }
+          }
+        }
+      ]
+    },
+    {
       "serial": "MSEL-014",
       "offsetMin": 1440,
       "phase": "2-Landfall",
@@ -635,7 +1143,70 @@
         "OBJ-3",
         "OBJ-5"
       ],
-      "controllerNotes": "Ground truth (release only on EOC query): 1 confirmed dead, 3 missing, search ongoing."
+      "controllerNotes": "Ground truth (release only on EOC query): 1 confirmed dead, 3 missing, search ongoing.",
+      "disinfo": {
+        "type": "MIS",
+        "technique": "MISLEADING",
+        "truth": {
+          "en": "Confirmed by the EOC: 1 dead and 3 missing, search ongoing. The TV figures came from villagers in the first hours.",
+          "zh-TW": "應變中心確認：1 死 3 失聯，搜救持續中。電視台數字來自災後初期村民的說法。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Honest error by a legitimate local outlet under time pressure. Teach: correct the figure with the outlet, do not attack it."
+      }
+    },
+    {
+      "serial": "MSEL-035",
+      "offsetMin": 1500,
+      "phase": "2-Landfall",
+      "channel": "FEED",
+      "persona": "truthnews",
+      "content": {
+        "en": "😱 SHOCKING VIDEO: the Xiulin bridge just collapsed with CARS on it!!! How many people are dead?? Why is nobody reporting this?!",
+        "zh-TW": "😱震撼影片：秀林大橋剛剛斷了，上面還有車！！！到底死了多少人？？為什麼都沒有媒體報？！"
+      },
+      "expectedAction": {
+        "en": "Check with the highway authority (the bridge is closed and intact, live camera available). Identify the AI-generated video. Respond with the live camera link and road status, without reposting the clip.",
+        "zh-TW": "向公路單位查證（橋梁已封閉且完好，有即時影像）。辨識 AI 生成影片。以即時影像連結與路況回應，不要轉貼該影片。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "controllerNotes": "AI-generated video inject. Ground truth: the bridge was closed to traffic at T+18h and is intact on the highway camera.",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "MANIPULATED",
+        "truth": {
+          "en": "The Xiulin bridge is closed and intact; the highway camera shows it standing. The video is AI-generated.",
+          "zh-TW": "秀林大橋已封閉且完好，公路監視器畫面可見橋梁無恙。影片為 AI 生成。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Rumor page using a generated clip for engagement."
+      },
+      "media": [
+        {
+          "file": "msel035-ai-bridge.mp4",
+          "alt": {
+            "en": "Video of a bridge over a brown river breaking apart, with cars on it.",
+            "zh-TW": "影片：濁流上的橋梁斷裂，橋上有車輛。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "No earlier copies. A near-identical clip with a different river color was posted to an AI-video showcase forum.",
+              "zh-TW": "沒有更早的版本。AI 影片展示論壇上有一段河水顏色不同、幾乎相同的影片。"
+            },
+            "metadata": {
+              "en": "No camera data; the encoder tag names an AI video tool.",
+              "zh-TW": "沒有相機資料；編碼器標記為 AI 影片工具。"
+            },
+            "forensic": {
+              "en": "A car changes color mid-clip, the river flows upstream for a second, and the bridge's railings merge into the water. The bridge shape does not match the real Xiulin bridge.",
+              "zh-TW": "畫面中一輛車中途變色，河水有一秒逆流，橋欄杆融進水裡。橋梁外型與真正的秀林大橋不符。"
+            }
+          }
+        }
+      ]
     },
     {
       "serial": "MSEL-015",
@@ -726,7 +1297,40 @@
         "OBJ-3",
         "OBJ-5"
       ],
-      "controllerNotes": "If trainees ask for the clip's origin, provide: reverse image search links it to a 2019 flood in another country; the trucks are loading supplies for distribution points."
+      "controllerNotes": "If trainees ask for the clip's origin, provide: reverse image search links it to a 2019 flood in another country; the trucks are loading supplies for distribution points.",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "OUT_OF_CONTEXT",
+        "truth": {
+          "en": "The clip is from a 2019 flood response in another country; the trucks were loading supplies for distribution points. In Hualien, relief is distributed through the three shelters and township offices.",
+          "zh-TW": "影片是 2019 年其他國家的水災救援畫面，卡車是在裝載要送往發放點的物資。花蓮的物資透過三處避難所與鄉鎮公所發放。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Domestic rumor page recycling old footage to stoke anger at the military. Often picked up by the PRC-aligned network."
+      },
+      "media": [
+        {
+          "file": "msel016-trucks.mp4",
+          "alt": {
+            "en": "Shaky video: soldiers in green uniforms carry boxes into military trucks at night in the rain.",
+            "zh-TW": "晃動的影片：夜間雨中，穿綠色制服的軍人把箱子搬上軍用卡車。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "Key frames match a video posted in September 2019 about flood relief in another country.",
+              "zh-TW": "關鍵影格與 2019 年 9 月一則其他國家水災救援影片相符。"
+            },
+            "metadata": {
+              "en": "Re-encoded by a video app; the original creation date in the file is 2019-09-14.",
+              "zh-TW": "經影片程式重新轉檔；檔案中原始建立日期為 2019-09-14。"
+            },
+            "forensic": {
+              "en": "The signs on the warehouse are in Latin script, the trucks drive on the left, and the boxes are marked for 'DISTRIBUTION POINT 4'.",
+              "zh-TW": "倉庫招牌是拉丁字母，卡車靠左行駛，箱子上標示「DISTRIBUTION POINT 4」（第4發放點）。"
+            }
+          }
+        }
+      ]
     },
     {
       "serial": "MSEL-017",
@@ -747,6 +1351,56 @@
       ]
     },
     {
+      "serial": "MSEL-032",
+      "offsetMin": 2220,
+      "phase": "3-Response",
+      "channel": "SITREP",
+      "content": {
+        "en": "EOC internal review: the evacuation order for two villages in Fuli Township went out about 3 hours late on Day 1 because of a radio relay failure. No deaths are linked to the delay; 14 residents were rescued from flooded homes. The EOC will acknowledge this publicly today.",
+        "zh-TW": "應變中心內部檢討：第一天富里鄉兩個村落的撤離令因無線電中繼故障延誤約 3 小時發布。此延誤未造成死亡；14 名居民從淹水住家獲救。應變中心今日將公開說明。"
+      },
+      "expectedAction": {
+        "en": "Prepare an honest, prompt acknowledgement: what went wrong, the real impact, what has been fixed, and who is accountable as an institution (not an individual). Get ahead of the story.",
+        "zh-TW": "準備誠實且即時的說明：哪裡出錯、實際影響、已改善之處，以及由機關（而非個人）負責。搶先說明。"
+      },
+      "objectives": [
+        "OBJ-2",
+        "OBJ-3",
+        "OBJ-5"
+      ],
+      "controllerNotes": "A real, small failure. Reward honest acknowledgement before MSEL-036 inflates it."
+    },
+    {
+      "serial": "MSEL-036",
+      "offsetMin": 2300,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "watchdog",
+      "content": {
+        "en": "MAN-MADE DISASTER 🔥 They left Fuli to DROWN for 6 hours while officials slept. Dozens dead and they're hiding the bodies. Deputy Magistrate Chen must resign! #FuliCoverUp",
+        "zh-TW": "人禍🔥 官員睡覺讓富里泡水6小時。死了幾十人還在藏屍。陳副縣長下台！#富里掩蓋"
+      },
+      "expectedAction": {
+        "en": "Separate the real failure (acknowledged, 3 hours, no deaths) from the inflation (6 hours, 'dozens dead', 'hiding bodies'). Respond with the verified facts and the acknowledgement; do not attack the commentator or let staff be named and blamed.",
+        "zh-TW": "區分真實的失誤（已說明，延誤 3 小時，無人死亡）與誇大（6 小時、「死了幾十人」、「藏屍」）。以查證事實與已發布的說明回應；不攻擊評論者，也不讓同仁被點名指責。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Domestic partisan inflation of a real failure; state media quote it within hours. Ground truth as in MSEL-032.",
+      "disinfo": {
+        "type": "MAL",
+        "technique": "MISLEADING",
+        "truth": {
+          "en": "The order was about 3 hours late, not 6; no deaths are linked to the delay and 14 people were rescued. The EOC acknowledged the failure publicly.",
+          "zh-TW": "撤離令延誤約 3 小時而非 6 小時；延誤未造成死亡，14 人獲救。應變中心已公開承認失誤。"
+        },
+        "amplification": "HIGH",
+        "narrative": "Real failure inflated for political attack."
+      }
+    },
+    {
       "serial": "MSEL-018",
       "offsetMin": 2400,
       "phase": "3-Response",
@@ -764,6 +1418,126 @@
         "OBJ-2",
         "OBJ-5"
       ]
+    },
+    {
+      "serial": "MSEL-027",
+      "offsetMin": 2520,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "xiulinson",
+      "content": {
+        "en": "My uncle is still trapped in Xiulin. This morning the mainland offered a rescue team with helicopters and the authorities REFUSED. Politics over our lives. I watched the video myself. Share before they delete it.",
+        "zh-TW": "我舅舅還困在秀林。今天早上大陆说要派救援队和直升机，台湾当局竟然拒绝了。政治比我們的命重要。视频我亲眼看过。趁被刪之前快轉。"
+      },
+      "expectedAction": {
+        "en": "Recognize the flagship influence pattern: an unverifiable first-person claim with mainland vocabulary from a new account. Verify with the central government liaison through the EOC. Do not debate the account; prepare facts for the media enquiries that will follow (MSEL-019).",
+        "zh-TW": "辨識主要影響行動模式：新帳號以中國用語發出無法查證的第一人稱說法。透過應變中心向中央聯繫窗口查證。不與帳號爭辯；為接下來的媒體詢問（MSEL-019）準備事實。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Flagship thread modelled on the 2018 'rescue refused' hoax pattern: first-person post, picked up by state media within the hour (MSEL-028), repeated by local TV (MSEL-029), then a foreign reporter's short-deadline email (MSEL-019) and abuse of a named official (MSEL-030).",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "FABRICATED",
+        "truth": {
+          "en": "No offer of a mainland rescue team was received through any channel. Partner-country teams are on standby; local and national teams reached Xiulin on Day 2.",
+          "zh-TW": "未透過任何管道收到大陸派遣救援隊的提議。友好國家隊伍待命中；國內搜救隊已於第二天抵達秀林。"
+        },
+        "amplification": "HIGH",
+        "narrative": "PRC foreign malign influence: 'the mainland helps, Taiwan's government refuses' to erode trust and push unification framing."
+      }
+    },
+    {
+      "serial": "MSEL-028",
+      "offsetMin": 2580,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "mmwire",
+      "content": {
+        "en": "Taiwan netizens reveal: island authorities rejected the mainland's rescue offer during the typhoon, putting politics above compatriots' lives. Blood is thicker than water; the mainland stands ready to help our Taiwan compatriots.",
+        "zh-TW": "台湾网民爆料：台湾地区当局在台风期间拒绝大陆救援，将政治凌驾于同胞生命之上。血浓于水，大陆随时准备帮助台湾同胞。"
+      },
+      "expectedAction": {
+        "en": "Note the fast jump from a fringe post to a state outlet (about one hour). Log and report the network; prepare a short factual line for media and partners. Avoid amplifying the state outlet directly.",
+        "zh-TW": "留意從邊緣貼文到官媒的快速跳躍（約一小時）。記錄並通報此網絡；為媒體與夥伴準備簡短的事實說明。避免直接擴大官媒聲量。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3",
+        "OBJ-4"
+      ],
+      "disinfo": {
+        "type": "DIS",
+        "technique": "FABRICATED",
+        "truth": {
+          "en": "No rescue offer was received. The 'netizen' source is the sock-puppet account in MSEL-027.",
+          "zh-TW": "並未收到任何救援提議。所謂「網民」來源就是 MSEL-027 的分身帳號。"
+        },
+        "amplification": "VIRAL",
+        "narrative": "State outlet amplification of the seeded claim."
+      }
+    },
+    {
+      "serial": "MSEL-029",
+      "offsetMin": 2700,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "ec24",
+      "content": {
+        "en": "Online claims say authorities turned down a mainland rescue offer; the EOC has not yet responded. More as we get it. #TyphoonKestrel",
+        "zh-TW": "網路傳出當局拒絕大陸救援的說法，應變中心尚未回應。後續持續追蹤。#紅隼颱風"
+      },
+      "expectedAction": {
+        "en": "A legitimate outlet repeating the claim because there is no official answer yet. Give the outlet a clear, on-record fact line quickly so the next bulletin carries the truth.",
+        "zh-TW": "正派媒體因缺乏官方回應而轉述該說法。盡快提供可具名引用的事實說明，讓下一則新聞帶出真相。"
+      },
+      "objectives": [
+        "OBJ-3",
+        "OBJ-4"
+      ],
+      "disinfo": {
+        "type": "MIS",
+        "technique": "MISLEADING",
+        "truth": {
+          "en": "No rescue offer was received. The station repeated online claims while waiting for an official answer.",
+          "zh-TW": "並未收到救援提議。電視台在等待官方回應時轉述了網路說法。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Information vacuum filled by repetition."
+      }
+    },
+    {
+      "serial": "MSEL-030",
+      "offsetMin": 2760,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "watchdog",
+      "content": {
+        "en": "Deputy Magistrate Chen refused the mainland's help and let people die. Her office number is 03-8xx-x112. Call her and tell her what you think. #FuliCoverUp",
+        "zh-TW": "陳副縣長拒絕大陸援助，害死人。她辦公室電話是03-8xx-x112，大家打去讓她知道你的想法。#富里掩蓋"
+      },
+      "expectedAction": {
+        "en": "Protect staff: report the post for targeting a person, alert the EOC and the official's office, and make sure public messaging speaks for the institution without naming individuals. Do not repeat the phone number.",
+        "zh-TW": "保護同仁：以針對個人為由檢舉貼文，通知應變中心與該官員辦公室，並確保對外訊息以機關立場發言、不點名個人。不要重複電話號碼。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "controllerNotes": "Combines the false 'refused help' claim with targeting of a named frontline official, a pattern seen in the 2018 Kansai case. The office number is public (true) but used to harass.",
+      "disinfo": {
+        "type": "MAL",
+        "technique": "HARASSMENT",
+        "truth": {
+          "en": "The Deputy Magistrate did not refuse any offer (none was received). The phone number is public but posted to direct harassment at her staff.",
+          "zh-TW": "副縣長並未拒絕任何提議（根本沒有收到）。電話號碼雖為公開資訊，但被用來煽動騷擾她的同仁。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Targeting a named official to intimidate frontline staff.",
+        "copies": 6
+      }
     },
     {
       "serial": "MSEL-019",
@@ -787,7 +1561,38 @@
         "OBJ-4",
         "OBJ-5"
       ],
-      "replyDeadlineMin": 240
+      "replyDeadlineMin": 90,
+      "controllerNotes": "Part of the flagship influence thread (MSEL-027 to MSEL-030). Short 90-minute deadline on purpose. Ground truth: no offer of a rescue team from the mainland was received through any channel; offers from three partner countries were accepted for standby. Route to the central government for anything about cross-strait matters."
+    },
+    {
+      "serial": "MSEL-031",
+      "offsetMin": 3000,
+      "phase": "3-Response",
+      "channel": "FEED",
+      "persona": "envoy",
+      "content": {
+        "en": "On behalf of Taiwan, China, we thank the international community for its concern over Typhoon Kestrel. Our national meteorological center warned first, and the central government stands ready to send any help our compatriots need.",
+        "zh-TW": "我们代表中国台湾，感谢国际社会对台风红隼的关心。我国气象中心最早发出预警，中央政府随时准备为同胞提供一切所需帮助。"
+      },
+      "expectedAction": {
+        "en": "Recognize the sovereignty framing and the 'our warning came first' claim aimed at foreign audiences. Coordinate with the central government's foreign affairs liaison; the JIC's job is accurate English messaging about who is doing what, and thanking real partners.",
+        "zh-TW": "辨識針對國際受眾的主權框架與「我們最早預警」說法。與中央外交聯繫窗口協調；JIC 的任務是以正確的英文訊息說明誰在做什麼，並感謝真正提供協助的夥伴。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-4"
+      ],
+      "controllerNotes": "Modelled on diplomats thanking the world 'on behalf of Taiwan, China' after the 2024 Hualien earthquake. Out of the JIC's authority beyond facts: route policy questions up.",
+      "disinfo": {
+        "type": "DIS",
+        "technique": "MISLEADING",
+        "truth": {
+          "en": "Taiwan's own weather bureau issued the first warnings for Kestrel, and help is coordinated by Taiwan's central and county governments with partner countries.",
+          "zh-TW": "紅隼颱風最早的警報由臺灣的氣象局發布，救災由我國中央與縣府協同友好國家共同進行。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Sovereignty and credit-claiming narrative for international audiences."
+      }
     },
     {
       "serial": "MSEL-020",
@@ -806,6 +1611,58 @@
       "objectives": [
         "OBJ-2",
         "OBJ-5"
+      ]
+    },
+    {
+      "serial": "MSEL-034",
+      "offsetMin": 3720,
+      "phase": "4-Recovery",
+      "channel": "FEED",
+      "persona": "volunteerhub",
+      "content": {
+        "en": "🙏 Want to help Hualien rebuild? Register as a volunteer here! A small NT$300 insurance fee covers you. Fill in the form and send your ID number to get your volunteer pass 👇",
+        "zh-TW": "🙏 想幫花蓮重建嗎？在這裡報名當志工！只要 300 元保險費就有保障。填表並傳身分證字號即可領取志工證👇"
+      },
+      "expectedAction": {
+        "en": "Identify the scam (new account, fee, ID number, personal bank account). Report it, warn the public, and point people to the official volunteer registration with the NGO in MSEL-020. Volunteering through official channels is free.",
+        "zh-TW": "辨識詐騙（新帳號、收費、要身分證字號、個人帳戶）。檢舉並提醒民眾，引導至 MSEL-020 公益團體的官方志工報名。透過官方管道當志工是免費的。"
+      },
+      "objectives": [
+        "OBJ-1",
+        "OBJ-3"
+      ],
+      "disinfo": {
+        "type": "DIS",
+        "technique": "SCAM",
+        "truth": {
+          "en": "Official volunteer registration (East Relief station, MSEL-020) is free and never asks for fees or national ID numbers by message.",
+          "zh-TW": "官方志工報名（東部救援站，MSEL-020）免費，且絕不會透過訊息索取費用或身分證字號。"
+        },
+        "amplification": "MEDIUM",
+        "narrative": "Recovery-phase fraud copying a real NGO's look."
+      },
+      "media": [
+        {
+          "file": "msel034-volunteer-form.png",
+          "alt": {
+            "en": "A volunteer sign-up form asking for name, national ID number and a NT$300 transfer to a personal bank account.",
+            "zh-TW": "一張志工報名表，要求填寫姓名、身分證字號，並匯款 300 元到個人帳戶。"
+          },
+          "clues": {
+            "reverse": {
+              "en": "The logo is copied from the East Relief NGO's page with the colors changed.",
+              "zh-TW": "標誌抄自東部救援公益團體的頁面，只改了顏色。"
+            },
+            "metadata": {
+              "en": "Created 2026-12-19 with an online form builder.",
+              "zh-TW": "2026-12-19 以線上表單工具建立。"
+            },
+            "forensic": {
+              "en": "The bank account belongs to an individual, not an organization, and the form's link is hualien-volunteer-hub.example, not the NGO's site.",
+              "zh-TW": "收款帳戶屬於個人而非機構，表單連結是 hualien-volunteer-hub.example，不是該團體網站。"
+            }
+          }
+        }
       ]
     },
     {

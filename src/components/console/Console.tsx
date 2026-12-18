@@ -15,6 +15,8 @@ import type { MediaState } from "@/lib/media";
 import { useMediaState } from "../media/useMediaState";
 import { ConsoleEmail } from "./ConsoleEmail";
 import { ConsolePress } from "./ConsolePress";
+import { ConsoleDisinfo } from "../disinfo/ConsoleDisinfo";
+import { useDisinfoState } from "../disinfo/useDisinfoState";
 
 export function Console({
   initial,
@@ -33,11 +35,14 @@ export function Console({
   const { state, refresh, fetchedAt } = useExerciseState(initial.exercise.id, initial);
   const clock = useLiveClock(state, fetchedAt);
   const [replyTo, setReplyTo] = useState<FeedPost | null>(null);
-  const [tab, setTab] = useState<"feed" | "email" | "press">("feed");
+  const [tab, setTab] = useState<"feed" | "email" | "press" | "disinfo">("feed");
   const media = useMediaState(initial.exercise.id, initialMedia);
+  const dis = useDisinfoState(initial.exercise.id, tab === "disinfo" ? 3000 : 8000);
+  const td = useTranslations("dis");
   if (!state) return null;
   const drafts = media.state?.threads.reduce((n, th) => n + th.messages.filter((m) => m.status === "DRAFT").length, 0) ?? 0;
   const pressLive = media.state?.press.some((p) => p.status === "LIVE");
+  const disPending = (dis.state?.pending.reports ?? 0) + (dis.state?.pending.notes ?? 0);
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 p-4 xl:grid-cols-[380px_minmax(0,1fr)_380px]">
@@ -65,6 +70,7 @@ export function Console({
               ["feed", t("tabFeed"), null],
               ["email", t("tabEmail"), drafts > 0 ? <span key="d" className="ml-1 rounded-full bg-violet-600 px-1.5 text-[11px] text-white">{drafts}</span> : null],
               ["press", t("tabPress"), pressLive ? <span key="l" className="ml-1 rounded bg-red-600 px-1 text-[10px] text-white">LIVE</span> : null],
+              ["disinfo", td("tab"), disPending > 0 ? <span key="p" className="ml-1 rounded-full bg-orange-600 px-1.5 text-[11px] text-white">{disPending}</span> : null],
             ] as const
           ).map(([key, label, badge]) => (
             <button key={key} type="button" onClick={() => setTab(key)} className={`rounded-t px-4 py-2 text-sm font-bold ${tab === key ? "border-b-2 border-sky-500 text-slate-900" : "text-slate-500"}`}>
@@ -76,6 +82,7 @@ export function Console({
         {tab === "feed" && <FeedTimeline state={state} refresh={refresh} mode="observe" onReplyAsPersona={setReplyTo} />}
         {tab === "email" && media.state && <ConsoleEmail media={media.state} refresh={media.refresh} clock={clock} claudeOn={claudeOn} />}
         {tab === "press" && media.state && <ConsolePress media={media.state} refresh={media.refresh} />}
+        {tab === "disinfo" && <ConsoleDisinfo state={state} dis={dis.state} refreshDis={dis.refresh} refreshFeed={refresh} personas={personas} claudeOn={claudeOn} />}
       </section>
       <div className="space-y-4 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:pr-1">
         <LiveInjectPanel state={state} personas={personas} replyTo={replyTo} clearReply={() => setReplyTo(null)} claudeOn={claudeOn} refresh={refresh} />

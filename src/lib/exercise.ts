@@ -1,5 +1,6 @@
 import { Prisma, type Exercise, type Inject, type Persona } from "@prisma/client";
 import { db } from "./db";
+import { runAutoPlatform } from "./platform";
 
 /** Current scenario time, in minutes since STARTEX. */
 export function scenarioClock(ex: Pick<Exercise, "status" | "clockMin" | "runningSince" | "speed">, now = new Date()): number {
@@ -29,6 +30,46 @@ const ENGAGEMENT_RATE: Record<string, number> = {
 export function simulatedEngagement(p: Pick<Persona, "followers" | "kind">, seed: string) {
   const base = p.followers * (ENGAGEMENT_RATE[p.kind] ?? 0.005) * (0.5 + hash01(seed));
   return { simLikes: Math.round(base), simReposts: Math.round(base * (0.15 + 0.3 * hash01(seed + "r"))) };
+}
+
+export type DisinfoMeta = { type: string; technique: string; truthEn: string; truthZh: string; amplification: string; narrative: string; copies?: number };
+
+export function parseDisinfo(json: string): DisinfoMeta | null {
+  if (!json) return null;
+  try {
+    return JSON.parse(json) as DisinfoMeta;
+  } catch {
+    return null;
+  }
+}
+
+const COPY_NAMES = ["Ming", "Hui", "Yu", "Chen", "Ting", "Wen", "Jia", "Hao", "Lan", "Kuo", "Pei", "Shu", "Rui", "An", "Hsin", "Mei", "Tsai", "Lin", "Fang", "Yi"];
+
+/** Copy-paste campaign: identical posts from new, low-follower accounts within minutes. */
+function copyPosts(exerciseId: string, injectEventId: string, copyOfId: string, dis: DisinfoMeta, content: string, lang: string, clock: number, serial: string) {
+  return Array.from({ length: dis.copies ?? 0 }, (_, i) => {
+    const name = COPY_NAMES[(i * 7 + serial.length) % COPY_NAMES.length];
+    const num = String(1000 + ((i * 7919 + clock * 13) % 9000)).slice(0, 4);
+    return {
+      exerciseId,
+      injectEventId,
+      copyOfId,
+      authorName: `${name}${num}`,
+      authorHandle: `@${name}${name === "An" ? "_" : ""}${num}_tw_EX`,
+      authorJoined: "2026-12",
+      authorFollowers: 3 + ((i * 17) % 60),
+      lang,
+      content,
+      scenarioMin: clock + 1 + i * 0.7,
+      simLikes: (i * 13) % 9,
+      simReposts: (i * 5) % 4,
+      infoType: dis.type,
+      technique: dis.technique,
+      truthEn: dis.truthEn,
+      truthZh: dis.truthZh,
+      narrative: `Copy ${i + 1} of the ${serial} campaign. ${dis.narrative}`.trim(),
+    };
+  });
 }
 
 export type InjectOverride = { contentEn?: string; contentZh?: string; note?: string };
@@ -104,7 +145,9 @@ export async function releaseInject(
         const persona = await tx.persona.findUnique({ where: { scenarioId_key: { scenarioId: inject.scenarioId, key: inject.personaKey } } });
         if (persona) {
           const zhFirst = persona.primaryLang === "zh-TW";
-          await tx.post.create({
+          const dis = parseDisinfo(inject.disinfoJson);
+          const assetIds = (JSON.parse(inject.mediaJson || "[]") as string[]).slice(0, 4);
+          const main = await tx.post.create({
             data: {
               exerciseId: ex.id,
               personaId: persona.id,
@@ -114,8 +157,11 @@ export async function releaseInject(
               injectEventId: ev.id,
               scenarioMin: clock,
               ...simulatedEngagement(persona, ex.id + inject.serial),
+              ...(dis && { infoType: dis.type, technique: dis.technique, truthEn: dis.truthEn, truthZh: dis.truthZh, narrative: dis.narrative, amplify: dis.amplification }),
+              media: { create: assetIds.map((assetId, position) => ({ assetId, position })) },
             },
           });
+          if (dis?.copies) await tx.post.createMany({ data: copyPosts(ex.id, ev.id, main.id, dis, zhFirst ? contentZh : contentEn, persona.primaryLang, clock, inject.serial) });
         }
       }
     });
@@ -139,6 +185,7 @@ export async function tick(exerciseId: string) {
     orderBy: { offsetMin: "asc" },
   });
   for (const inj of due) await releaseInject(ex, inj, "SYSTEM");
+  if (ex.platformMode === "AUTO") await runAutoPlatform(ex.id, clock);
   return ex;
 }
 

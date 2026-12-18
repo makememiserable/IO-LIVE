@@ -19,6 +19,7 @@ export async function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
+// api/uploads is left out so large videos stream to disk; the route checks the session itself.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|ico)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/uploads|.*\\.(?:svg|png|jpg|ico)$).*)"],
 };

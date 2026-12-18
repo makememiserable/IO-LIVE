@@ -21,12 +21,13 @@ export function useTrainee() {
   return c;
 }
 
-export type TraineeTab = "feed" | "inbox" | "press";
+export type TraineeTab = "feed" | "inbox" | "press" | "monitor";
 
 /** Shared trainee layout: X-style left nav with badges, page in the middle, clock and SITREPs on the right. */
 export function TraineeShell({ exerciseId, initial, initialMedia, active, children }: { exerciseId: string; initial: ExerciseState; initialMedia: MediaState | null; active: TraineeTab; children: React.ReactNode }) {
   const t = useTranslations("feed");
   const tp = useTranslations("press");
+  const td = useTranslations("dis");
   const feed = useExerciseState(exerciseId, initial);
   const media = useMediaState(exerciseId, initialMedia, active === "feed" ? 6000 : 3000);
   const clock = useLiveClock(feed.state, feed.fetchedAt);
@@ -38,6 +39,7 @@ export function TraineeShell({ exerciseId, initial, initialMedia, active, childr
     { tab: "feed", href: "/trainee/feed", label: t("home") },
     { tab: "inbox", href: "/trainee/inbox", label: t("inbox"), badge: unread > 0 && <span className="ml-2 rounded-full bg-sky-500 px-2 text-xs font-bold text-white">{unread}</span> },
     { tab: "press", href: "/trainee/press", label: t("press"), badge: pressLive && <span className="ml-2 rounded bg-red-600 px-1.5 text-[10px] font-bold text-white">{tp("live")}</span> },
+    { tab: "monitor", href: "/trainee/monitor", label: td("monitorNav") },
   ];
   const wideCenter = active !== "feed";
   return (

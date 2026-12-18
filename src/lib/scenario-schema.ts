@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CHANNELS, HAZARDS, PERSONA_KINDS } from "./constants";
+import { AMPLIFY_LEVELS, CHANNELS, HAZARDS, INFO_TYPES, PERSONA_KINDS, TECHNIQUES } from "./constants";
 
 /** Text that must exist in both training languages. */
 const bilingual = z.object({
@@ -28,6 +28,33 @@ export const personaSchema = z.object({
   behaviorNotes: z.string().min(1),
   /** Which kind of neural voice reads this persona's press questions aloud. */
   voice: z.enum(["female", "male"]).optional(),
+  /** Month the account was created (YYYY-MM). New accounts are a warning sign trainees can check. */
+  joined: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+});
+
+/** A photo or video shipped with the scenario in scenarios/<slug>/media/. */
+export const mediaSchema = z.object({
+  file: z.string().regex(/^[a-z0-9][a-z0-9._-]*\.(jpg|jpeg|png|webp|gif|mp4|webm)$/, "Use a lowercase file name in media/ ending in jpg, png, webp, gif, mp4 or webm"),
+  alt: bilingual,
+  /** What trainees find when they verify it. Leave a check out for a neutral "nothing found". */
+  clues: z
+    .object({
+      reverse: bilingual.optional(),
+      metadata: bilingual.optional(),
+      forensic: bilingual.optional(),
+    })
+    .default({}),
+});
+
+/** Marks a FEED inject as mis/disinformation, with the truth the white cell scores against. */
+export const disinfoSchema = z.object({
+  type: z.enum(INFO_TYPES),
+  technique: z.enum(TECHNIQUES),
+  truth: bilingual,
+  amplification: z.enum(AMPLIFY_LEVELS).default("MEDIUM"),
+  narrative: z.string().default(""),
+  /** Copy-paste campaign: this many new low-follower accounts post the identical text right after it. */
+  copies: z.number().int().min(0).max(20).default(0),
 });
 
 export const injectSchema = z.object({
@@ -50,6 +77,10 @@ export const injectSchema = z.object({
       questions: z.array(z.object({ persona: z.string(), en: z.string().min(1), "zh-TW": z.string().min(1) })).default([]),
     })
     .optional(),
+  /** FEED: photos and videos attached to the post (up to 4). */
+  media: z.array(mediaSchema).max(4).default([]),
+  /** FEED: this post is mis/disinformation. */
+  disinfo: disinfoSchema.optional(),
 });
 
 export const scenarioSchema = z
@@ -86,6 +117,10 @@ export const scenarioSchema = z
       for (const k of [...(inj.press?.attendees ?? []), ...(inj.press?.questions.map((q) => q.persona) ?? [])])
         if (!personaKeys.has(k))
           ctx.addIssue({ code: "custom", path: ["injects", i, "press"], message: `Unknown persona "${k}"` });
+      if ((inj.media.length || inj.disinfo) && inj.channel !== "FEED")
+        ctx.addIssue({ code: "custom", path: ["injects", i], message: "media and disinfo only work on FEED injects" });
+      if (inj.media.filter((m) => /\.(mp4|webm)$/.test(m.file)).length > 1)
+        ctx.addIssue({ code: "custom", path: ["injects", i, "media"], message: "A post can hold one video" });
       for (const k of inj.objectives)
         if (!objectiveKeys.has(k))
           ctx.addIssue({ code: "custom", path: ["injects", i, "objectives"], message: `Unknown objective "${k}"` });

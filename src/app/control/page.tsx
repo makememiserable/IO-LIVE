@@ -17,6 +17,7 @@ export default async function ControlHome() {
     include: { scenario: true, _count: { select: { participants: true } } },
   });
   const scenarios = await db.scenario.findMany({
+    where: { archived: false },
     orderBy: { titleEn: "asc" },
     include: { _count: { select: { injects: true, personas: true } } },
   });
