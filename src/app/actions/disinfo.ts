@@ -213,7 +213,7 @@ export async function decideReport(reportId: string, decision: "LABEL" | "REMOVE
   const label = decision === "REMOVE" ? "REMOVED" : "LABELLED";
   await db.$transaction([
     db.platformReport.updateMany({ where: { postId: r.postId, status: "PENDING" }, data: { status: "ACTIONED", outcome: label, decidedBy: s.uid, decidedMin: clock } }),
-    db.post.updateMany({ where: { OR: [{ id: r.postId }, { copyOfId: r.postId }] }, data: { label, labelReason: reason, labelMin: clock } }),
+    db.post.updateMany({ where: { OR: [{ id: r.post.copyOfId ?? r.postId }, { copyOfId: r.post.copyOfId ?? r.postId }] }, data: { label, labelReason: reason, labelMin: clock } }),
   ]);
   return { ok: true, data: null };
 }
