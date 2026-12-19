@@ -407,7 +407,8 @@
       "inUse": "This file is used in a post, so it cannot be deleted.",
       "noAuthor": "Choose a persona, or give the ad-hoc account a name and handle.",
       "oneVideo": "A post can hold one video.",
-      "notFound": "Not found."
+      "notFound": "Not found.",
+      "traineesOnly": "Only trainee accounts can do this. White cell actions are not scored."
     },
     "views": "Views",
     "assess": "Assess",

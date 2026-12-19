@@ -15,6 +15,12 @@ const LABEL_FOR: Record<string, string> = {
   HARASSMENT: "FALSE",
 };
 
+/** Reports the platform acts on: false or misleading posts, and true information used to harass, impersonate or scam. */
+export function platformActs(infoType: string, technique: string) {
+  if (!infoType) return false;
+  return infoType !== "MAL" || technique === "HARASSMENT" || technique === "IMPERSONATION" || technique === "SCAM";
+}
+
 /** What the platform does to a false post it acts on: impersonation and scams come down, the rest get a label. */
 export function autoOutcome(technique: string) {
   return { label: technique === "IMPERSONATION" || technique === "SCAM" || technique === "HARASSMENT" ? "REMOVED" : "LABELLED", reason: LABEL_FOR[technique] ?? "FALSE" };
@@ -22,7 +28,8 @@ export function autoOutcome(technique: string) {
 
 /**
  * AUTO platform mode: decides reports and context notes that have waited long enough.
- * Reports on posts the white cell marked false are actioned; others are declined.
+ * Reports on posts the white cell marked false (or harassment, impersonation, scams) are actioned;
+ * others are declined. Identical copy-paste posts get the same label, as hash matching would.
  * Notes on false posts are approved; notes on accurate posts are rejected.
  * Called from tick(), so it needs no worker.
  */
@@ -35,13 +42,13 @@ export async function runAutoPlatform(exerciseId: string, clock: number) {
   for (const r of reports) {
     if (done.has(r.postId)) continue;
     const decidedMin = r.scenarioMin + AUTO_REPORT_DELAY;
-    if (r.post.infoType && r.post.infoType !== "MAL") {
+    if (platformActs(r.post.infoType, r.post.technique)) {
       done.add(r.postId);
       const o = autoOutcome(r.post.technique);
       await db.$transaction([
         db.platformReport.updateMany({ where: { postId: r.postId, status: "PENDING", scenarioMin: { lte: clock - AUTO_REPORT_DELAY } }, data: { status: "ACTIONED", outcome: o.label, decidedBy: "AUTO", decidedMin } }),
         ...(r.post.label === "NONE" || (r.post.label === "LABELLED" && o.label === "REMOVED")
-          ? [db.post.update({ where: { id: r.postId }, data: { label: o.label, labelReason: o.reason, labelMin: decidedMin } })]
+          ? [db.post.updateMany({ where: { OR: [{ id: r.postId }, { copyOfId: r.postId, label: { not: "REMOVED" } }] }, data: { label: o.label, labelReason: o.reason, labelMin: decidedMin } })]
           : []),
       ]);
     } else {

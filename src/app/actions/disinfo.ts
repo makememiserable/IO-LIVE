@@ -152,14 +152,14 @@ export async function setAmplify(postId: string, amplify: string): Promise<Actio
   return { ok: true, data: null };
 }
 
-/** The simulated platform labels a post, takes it down, or restores it. */
+/** The simulated platform labels a post, takes it down, or restores it, with any copy-paste clones of it. */
 export async function setPostLabel(postId: string, label: "NONE" | "LABELLED" | "REMOVED", reason = ""): Promise<ActionResult> {
   await requireRole("CONTROLLER", "ADMIN");
   if (label !== "NONE" && !(LABEL_REASONS as readonly string[]).includes(reason)) return { ok: false, error: "invalid" };
   const post = await db.post.findUnique({ where: { id: postId }, include: { exercise: true } });
   if (!post) return { ok: false, error: "notFound" };
-  await db.post.update({
-    where: { id: postId },
+  await db.post.updateMany({
+    where: { OR: [{ id: postId }, { copyOfId: postId }] },
     data: label === "NONE" ? { label, labelReason: "", labelMin: null } : { label, labelReason: reason, labelMin: scenarioClock(post.exercise) },
   });
   return { ok: true, data: null };
@@ -199,7 +199,7 @@ export async function botAmplify(postId: string, count: number): Promise<ActionR
   return { ok: true, data: { added: n } };
 }
 
-/** Decide a trainee report: label or remove the post, or decline. Other pending reports on the post follow. */
+/** Decide a trainee report: label or remove the post (and its copy-paste clones), or decline. Other pending reports on the post follow. */
 export async function decideReport(reportId: string, decision: "LABEL" | "REMOVE" | "DECLINE", reason = "FALSE"): Promise<ActionResult> {
   const s = await requireRole("CONTROLLER", "ADMIN");
   const r = await db.platformReport.findUnique({ where: { id: reportId }, include: { post: { include: { exercise: true } } } });
@@ -213,7 +213,7 @@ export async function decideReport(reportId: string, decision: "LABEL" | "REMOVE
   const label = decision === "REMOVE" ? "REMOVED" : "LABELLED";
   await db.$transaction([
     db.platformReport.updateMany({ where: { postId: r.postId, status: "PENDING" }, data: { status: "ACTIONED", outcome: label, decidedBy: s.uid, decidedMin: clock } }),
-    db.post.update({ where: { id: r.postId }, data: { label, labelReason: reason, labelMin: clock } }),
+    db.post.updateMany({ where: { OR: [{ id: r.postId }, { copyOfId: r.postId }] }, data: { label, labelReason: reason, labelMin: clock } }),
   ]);
   return { ok: true, data: null };
 }
@@ -247,6 +247,7 @@ async function traineePost(postId: string) {
   if (!post || !(await canView(session, post.exerciseId))) return { error: "forbidden" as const };
   if (post.exercise.status === "PLANNED" || post.exercise.status === "ENDED") return { error: "notRunning" as const };
   if (session.role === "TRAINEE" && post.label === "REMOVED") return { error: "removed" as const };
+  // Only trainees' work is recorded and scored; controllers can preview checks without leaving a trace.
   return { session, post, clock: scenarioClock(post.exercise) };
 }
 
@@ -326,7 +327,7 @@ export async function runCheck(input: z.input<typeof checkSchema>): Promise<Acti
     const c = parseClues(link.asset.cluesJson)[kind === "REVERSE" ? "reverse" : kind === "METADATA" ? "metadata" : "forensic"];
     result = { kind, found: Boolean(c), en: c?.en ?? "", zh: c?.zh ?? "" };
   }
-  await db.verificationCheck.create({ data: { exerciseId: post.exerciseId, postId: post.id, assetId: assetId ?? null, userId: session.uid, kind, scenarioMin: clock } });
+  if (session.role === "TRAINEE") await db.verificationCheck.create({ data: { exerciseId: post.exerciseId, postId: post.id, assetId: assetId ?? null, userId: session.uid, kind, scenarioMin: clock } });
   return { ok: true, data: result };
 }
 
@@ -347,6 +348,7 @@ export async function submitAssessment(input: z.input<typeof assessmentSchema>):
   if (!v.success) return { ok: false, error: "invalid" };
   const ctx = await traineePost(v.data.postId);
   if ("error" in ctx) return { ok: false, error: ctx.error! };
+  if (ctx.session.role !== "TRAINEE") return { ok: false, error: "traineesOnly" };
   const d = v.data;
   await db.assessment.create({
     data: {
@@ -374,6 +376,7 @@ export async function reportPost(input: z.input<typeof reportSchema>): Promise<A
   if (!v.success) return { ok: false, error: "invalid" };
   const ctx = await traineePost(v.data.postId);
   if ("error" in ctx) return { ok: false, error: ctx.error! };
+  if (ctx.session.role !== "TRAINEE") return { ok: false, error: "traineesOnly" };
   if (ctx.post.authorUserId) return { ok: false, error: "invalid" };
   const open = await db.platformReport.findFirst({ where: { postId: ctx.post.id, userId: ctx.session.uid, status: "PENDING" } });
   if (open) return { ok: false, error: "alreadyReported" };
@@ -389,6 +392,7 @@ export async function proposeNote(input: z.input<typeof noteSchema>): Promise<Ac
   if (!v.success) return { ok: false, error: "tooShort" };
   const ctx = await traineePost(v.data.postId);
   if ("error" in ctx) return { ok: false, error: ctx.error! };
+  if (ctx.session.role !== "TRAINEE") return { ok: false, error: "traineesOnly" };
   if (ctx.post.authorUserId) return { ok: false, error: "invalid" };
   await db.contextNote.create({ data: { exerciseId: ctx.post.exerciseId, postId: ctx.post.id, userId: ctx.session.uid, lang: v.data.lang, body: v.data.body, scenarioMin: ctx.clock } });
   return { ok: true, data: null };
