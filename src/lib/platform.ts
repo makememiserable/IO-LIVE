@@ -45,10 +45,11 @@ export async function runAutoPlatform(exerciseId: string, clock: number) {
     if (platformActs(r.post.infoType, r.post.technique)) {
       done.add(r.postId);
       const o = autoOutcome(r.post.technique);
+      const root = r.post.copyOfId ?? r.post.id; // a clone and its original are one campaign
       await db.$transaction([
         db.platformReport.updateMany({ where: { postId: r.postId, status: "PENDING", scenarioMin: { lte: clock - AUTO_REPORT_DELAY } }, data: { status: "ACTIONED", outcome: o.label, decidedBy: "AUTO", decidedMin } }),
         ...(r.post.label === "NONE" || (r.post.label === "LABELLED" && o.label === "REMOVED")
-          ? [db.post.updateMany({ where: { OR: [{ id: r.postId }, { copyOfId: r.postId, label: { not: "REMOVED" } }] }, data: { label: o.label, labelReason: o.reason, labelMin: decidedMin } })]
+          ? [db.post.updateMany({ where: { OR: [{ id: root }, { copyOfId: root }], label: { not: "REMOVED" } }, data: { label: o.label, labelReason: o.reason, labelMin: decidedMin } })]
           : []),
       ]);
     } else {
