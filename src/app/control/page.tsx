@@ -38,9 +38,16 @@ export default async function ControlHome() {
                   {tx("participants", { count: e._count.participants })}
                 </p>
               </div>
-              <Link href={`/control/exercises/${e.id}`} className="shrink-0 rounded bg-slate-900 px-3 py-1 text-sm text-white hover:bg-slate-700">
-                {t("open")}
-              </Link>
+              <div className="flex shrink-0 gap-2">
+                {e.status !== "PLANNED" && (
+                  <Link href={`/control/exercises/${e.id}/aar`} className="rounded border border-slate-300 px-3 py-1 text-sm hover:bg-slate-100">
+                    {tx("aar")}
+                  </Link>
+                )}
+                <Link href={`/control/exercises/${e.id}`} className="rounded bg-slate-900 px-3 py-1 text-sm text-white hover:bg-slate-700">
+                  {t("open")}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

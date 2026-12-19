@@ -18,3 +18,10 @@ body {
   0%, 92%, 100% { transform: scaleY(1); }
   95% { transform: scaleY(0.1); }
 }
+
+/* After-action review printing */
+@media print {
+  body { background: white; }
+  .aar-section { break-inside: avoid-page; }
+  @page { margin: 14mm; }
+}

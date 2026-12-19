@@ -22,7 +22,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const visible = await db.postMedia.findFirst({
       where: { assetId: id, post: { label: { not: "REMOVED" }, exercise: { participants: { some: { userId: session.uid } } } } },
     });
-    if (!visible) return new NextResponse(null, { status: 404 });
+    // After ENDEX, an open debrief shows every photo and video again, removed ones included.
+    const debrief =
+      !visible &&
+      (await db.postMedia.findFirst({
+        where: { assetId: id, post: { exercise: { status: "ENDED", debriefOpen: true, participants: { some: { userId: session.uid } } } } },
+      }));
+    if (!visible && !debrief) return new NextResponse(null, { status: 404 });
   }
   const file = resolveStorageKey(asset.storageKey);
   const stat = file ? await fs.promises.stat(file).catch(() => null) : null;

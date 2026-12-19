@@ -12,7 +12,8 @@ A reusable, bilingual (English / Traditional Chinese, zh-TW) platform for **info
 | 2 | Simulated social feed and white cell console (MSEL timeline, live injects, Claude-generated content) | ✅ Done |
 | 3 | Journalist channels: email inbox with AI journalists, AI video press conference | ✅ Done |
 | 4 | Mis/disinformation: white cell photo and video injects, detection, verification and counter-messaging | ✅ Done |
-| 5 | Evaluation, after-action review export, hosting | Next |
+| 5 | After-action review: scores, objective ratings, lessons, timeline, export; trainee debrief | ✅ Done |
+| 6 | Hosting | Next |
 
 ## Roles
 
@@ -49,6 +50,9 @@ Demo accounts (password is `SEED_PASSWORD`, default `exercise`): `admin`, `contr
 
 7. **Mis/disinformation.** The white cell's **Disinformation** tab injects false or misleading posts with photos and video (upload JPG, PNG, WebP, GIF, MP4, MOV or WebM; up to 4 per post, one video). A post can come from a persona, a new account, or an impersonation of a real account, and carries private metadata: type (mis/dis/mal-information), technique, the truth, a narrative and how hard it is amplified. Controllers can add bot reposts, change amplification and act as the platform (label, remove, decide reports and context notes), or leave the platform on **Auto**.
 8. Trainees find these posts on their own: nothing marks them in the feed. They open **Assess** on any post to check the account, reverse-search or inspect a photo or video, record a verdict with confidence and harm, then respond: a counter quote or reply, a proposed context note, or a platform report. The **Monitor** tab tracks the team's open cases. The white cell's tracker shows reach over time, time to detect and to counter, whether each verdict was right, and how much the team slowed the spread.
+
+9. **After-action review.** From the console (or the exercise list) open **After-action review**. It scores the team automatically: false posts detected and countered and how fast, verdict accuracy, spread prevented compared with no response, amplification errors (team reposts or likes of false posts), journalist emails answered on time, and press answers. Each training objective lists the injects that test it and how fast the team responded; controllers rate it (met, partially met, not met) and write observations, then add a summary and sustain/improve lessons. **Print / save as PDF** gives a clean report; the timeline downloads as CSV and everything as JSON.
+10. **Debrief.** After ENDEX the white cell can open the debrief to trainees. They see the truth behind every false post, the photos and videos with the clues they could have found, how fast the team responded, and the sustain/improve lessons.
 
 The clock and timed injects need no background worker: each poll from an open trainee or console page advances them.
 

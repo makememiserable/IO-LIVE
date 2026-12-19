@@ -8,7 +8,7 @@ export async function AppShell({ session, path, children, wide = false }: { sess
   const t = await getTranslations("common");
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-200 bg-white print:hidden">
         <div className={`mx-auto flex ${wide ? "max-w-7xl" : "max-w-6xl"} items-center justify-between gap-4 px-4 py-3`}>
           <Link href="/" className="flex items-baseline gap-2">
             <span className="font-mono text-lg font-bold tracking-tight">{t("appName")}</span>

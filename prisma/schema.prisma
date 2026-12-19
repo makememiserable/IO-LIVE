@@ -12,13 +12,13 @@ datasource db {
 }
 
 model User {
-  id           String         @id @default(cuid())
-  username     String         @unique
+  id           String              @id @default(cuid())
+  username     String              @unique
   displayName  String
   passwordHash String
   role         String // TRAINEE | CONTROLLER | ADMIN
-  locale       String         @default("en") // en | zh-TW
-  createdAt    DateTime       @default(now())
+  locale       String              @default("en") // en | zh-TW
+  createdAt    DateTime            @default(now())
   participants Participant[]
   posts        Post[]
   likes        PostLike[]
@@ -32,8 +32,8 @@ model User {
 
 // A reusable scenario package, imported from scenarios/<slug>/scenario.json
 model Scenario {
-  id         String      @id @default(cuid())
-  slug       String      @unique
+  id         String       @id @default(cuid())
+  slug       String       @unique
   version    String
   titleEn    String
   titleZh    String
@@ -42,9 +42,9 @@ model Scenario {
   hazard     String // TYPHOON | EARTHQUAKE | FLOOD | LANDSLIDE | COMPOUND
   region     String
   durationH  Int // scenario time covered, in hours
-  importedAt DateTime    @default(now())
+  importedAt DateTime     @default(now())
   // An older edition kept for the exercises that used it (slug becomes slug@version)
-  archived   Boolean     @default(false)
+  archived   Boolean      @default(false)
   media      MediaAsset[]
   personas   Persona[]
   injects    Inject[]
@@ -126,26 +126,33 @@ model Inject {
 
 // One run of a scenario with a specific training audience.
 model Exercise {
-  id             String         @id @default(cuid())
+  id             String              @id @default(cuid())
   scenarioId     String
-  scenario       Scenario       @relation(fields: [scenarioId], references: [id])
+  scenario       Scenario            @relation(fields: [scenarioId], references: [id])
   name           String
-  status         String         @default("PLANNED") // PLANNED | RUNNING | PAUSED | ENDED
-  speed          Float          @default(1) // scenario minutes per real minute
+  status         String              @default("PLANNED") // PLANNED | RUNNING | PAUSED | ENDED
+  speed          Float               @default(1) // scenario minutes per real minute
   startedAt      DateTime?
   // Exercise clock: scenario minutes banked before the current running segment,
   // plus (now - runningSince) * speed while RUNNING.
-  clockMin       Float          @default(0)
+  clockMin       Float               @default(0)
   runningSince   DateTime?
   endedAt        DateTime?
   // The account the training audience posts from in the simulated feed
-  teamName       String         @default("Joint Information Cell (EX)")
-  teamNameZh     String         @default("聯合資訊小組（演習）")
-  teamHandle     String         @default("@JointInfoCell_EX")
+  teamName       String              @default("Joint Information Cell (EX)")
+  teamNameZh     String              @default("聯合資訊小組（演習）")
+  teamHandle     String              @default("@JointInfoCell_EX")
   // How AI journalists answer trainee emails: AUTO (sent at once), REVIEW (white cell approves), MANUAL (no AI)
-  journalistMode String         @default("AUTO")
+  journalistMode String              @default("AUTO")
   // How the simulated platform answers trainee reports and context notes: AUTO | MANUAL (white cell decides)
-  platformMode   String         @default("AUTO")
+  platformMode   String              @default("AUTO")
+  // After-action review: white cell summary and lessons (newline-separated lists)
+  aarSummary     String              @default("")
+  aarSustain     String              @default("")
+  aarImprove     String              @default("")
+  // Trainees can open the debrief (truth behind each false post) once the exercise has ended
+  debriefOpen    Boolean             @default(false)
+  evaluations    Evaluation[]
   media          MediaAsset[]
   assessments    Assessment[]
   checks         VerificationCheck[]
@@ -153,7 +160,7 @@ model Exercise {
   notes          ContextNote[]
   emailThreads   EmailThread[]
   pressSessions  PressSession[]
-  createdAt      DateTime       @default(now())
+  createdAt      DateTime            @default(now())
   participants   Participant[]
   injectEvents   InjectEvent[]
   posts          Post[]
@@ -198,75 +205,75 @@ model InjectEvent {
 // an ad-hoc account the white cell made up (authorName/authorHandle), or the
 // training team (authorUserId = the trainee who wrote it, shown as the team account).
 model Post {
-  id            String       @id @default(cuid())
-  exerciseId    String
-  exercise      Exercise     @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
-  personaId     String?
-  persona       Persona?     @relation(fields: [personaId], references: [id])
-  authorName    String?
-  authorHandle  String?
-  authorUserId  String?
-  authorUser    User?        @relation(fields: [authorUserId], references: [id])
-  lang          String // en | zh-TW
-  content       String
-  contentAlt    String? // translation into the other language, if any
-  parentId      String?
-  parent        Post?        @relation("Replies", fields: [parentId], references: [id])
-  replies       Post[]       @relation("Replies")
-  repostOfId    String?
-  repostOf      Post?        @relation("Reposts", fields: [repostOfId], references: [id])
-  reposts       Post[]       @relation("Reposts")
-  injectEventId String?
-  injectEvent   InjectEvent? @relation(fields: [injectEventId], references: [id])
-  simLikes      Int          @default(0) // simulated engagement shown on persona posts
-  simReposts    Int          @default(0)
-  scenarioMin   Float        @default(0) // exercise clock when posted
-  createdAt     DateTime     @default(now())
-  likes         PostLike[]
+  id              String              @id @default(cuid())
+  exerciseId      String
+  exercise        Exercise            @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  personaId       String?
+  persona         Persona?            @relation(fields: [personaId], references: [id])
+  authorName      String?
+  authorHandle    String?
+  authorUserId    String?
+  authorUser      User?               @relation(fields: [authorUserId], references: [id])
+  lang            String // en | zh-TW
+  content         String
+  contentAlt      String? // translation into the other language, if any
+  parentId        String?
+  parent          Post?               @relation("Replies", fields: [parentId], references: [id])
+  replies         Post[]              @relation("Replies")
+  repostOfId      String?
+  repostOf        Post?               @relation("Reposts", fields: [repostOfId], references: [id])
+  reposts         Post[]              @relation("Reposts")
+  injectEventId   String?
+  injectEvent     InjectEvent?        @relation(fields: [injectEventId], references: [id])
+  simLikes        Int                 @default(0) // simulated engagement shown on persona posts
+  simReposts      Int                 @default(0)
+  scenarioMin     Float               @default(0) // exercise clock when posted
+  createdAt       DateTime            @default(now())
+  likes           PostLike[]
   // Ad-hoc accounts: what the account check shows
   authorJoined    String?
   authorFollowers Int?
   // Copy-paste campaign: the original post this one copies
   copyOfId        String?
   // Mis/disinformation (white cell only): "" | MIS | DIS | MAL
-  infoType      String       @default("")
-  technique     String       @default("") // FABRICATED | MANIPULATED | OUT_OF_CONTEXT | IMPERSONATION | SCAM | CONSPIRACY | MISLEADING
-  truthEn       String       @default("") // what is actually true, for the white cell and the after-action review
-  truthZh       String       @default("")
-  narrative     String       @default("") // white cell note on the narrative and intent
-  amplify       String       @default("NONE") // NONE | LOW | MEDIUM | HIGH | VIRAL: how fast it spreads
+  infoType        String              @default("")
+  technique       String              @default("") // FABRICATED | MANIPULATED | OUT_OF_CONTEXT | IMPERSONATION | SCAM | CONSPIRACY | MISLEADING
+  truthEn         String              @default("") // what is actually true, for the white cell and the after-action review
+  truthZh         String              @default("")
+  narrative       String              @default("") // white cell note on the narrative and intent
+  amplify         String              @default("NONE") // NONE | LOW | MEDIUM | HIGH | VIRAL: how fast it spreads
   // Platform action: NONE | LABELLED | REMOVED, with a label reason (FALSE | MANIPULATED | CONTEXT | IMPERSONATION | SCAM)
-  label         String       @default("NONE")
-  labelReason   String       @default("")
-  labelMin      Float?
-  media         PostMedia[]
-  assessments   Assessment[]
-  checks        VerificationCheck[]
-  reports       PlatformReport[]
-  notes         ContextNote[]
+  label           String              @default("NONE")
+  labelReason     String              @default("")
+  labelMin        Float?
+  media           PostMedia[]
+  assessments     Assessment[]
+  checks          VerificationCheck[]
+  reports         PlatformReport[]
+  notes           ContextNote[]
 
   @@index([exerciseId, createdAt])
 }
 
 // A photo or video. Scenario media ships in scenarios/<slug>/media/; white cell uploads go to the storage folder.
 model MediaAsset {
-  id           String     @id @default(cuid())
+  id           String      @id @default(cuid())
   scenarioId   String?
-  scenario     Scenario?  @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  scenario     Scenario?   @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
   exerciseId   String?
-  exercise     Exercise?  @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  exercise     Exercise?   @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
   kind         String // IMAGE | VIDEO
   mime         String
   bytes        Int
   // "upload/<file>" (storage folder) or "scenario/<slug>/<file>"
   storageKey   String
   originalName String
-  altEn        String     @default("")
-  altZh        String     @default("")
+  altEn        String      @default("")
+  altZh        String      @default("")
   // Simulated verification results: JSON {reverse?: {en, zh}, metadata?: {en, zh}, forensic?: {en, zh}}
-  cluesJson    String     @default("{}")
+  cluesJson    String      @default("{}")
   uploadedBy   String?
-  createdAt    DateTime   @default(now())
+  createdAt    DateTime    @default(now())
   posts        PostMedia[]
 
   @@index([exerciseId])
@@ -445,4 +452,18 @@ model PressTurn {
   textAlt      String?
   scenarioMin  Float        @default(0)
   createdAt    DateTime     @default(now())
+}
+
+// White cell rating of one training objective in one exercise, for the after-action review.
+model Evaluation {
+  id           String   @id @default(cuid())
+  exerciseId   String
+  exercise     Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  objectiveKey String
+  rating       String   @default("") // "" | MET | PARTIAL | NOT_MET
+  observations String   @default("")
+  updatedBy    String   @default("")
+  updatedAt    DateTime @updatedAt
+
+  @@unique([exerciseId, objectiveKey])
 }

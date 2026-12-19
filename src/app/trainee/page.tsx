@@ -15,6 +15,8 @@ export default async function TraineeHome() {
     ? await db.scenario.findUnique({ where: { id: exercise.scenarioId }, include: { objectives: { orderBy: { key: "asc" } } } })
     : null;
 
+  const debriefs = session.role === "TRAINEE" ? await db.exercise.count({ where: { status: "ENDED", debriefOpen: true, participants: { some: { userId: session.uid } } } }) : 0;
+  const ta = await getTranslations("aar");
   const tools = [
     { title: t("feed"), desc: t("feedDesc"), href: exercise ? "/trainee/feed" : null },
     { title: t("inbox"), desc: t("inboxDesc"), href: exercise ? "/trainee/inbox" : null },
@@ -25,6 +27,13 @@ export default async function TraineeHome() {
     <AppShell session={session} path="/trainee">
       <h1 className="text-2xl font-bold">{t("title")}</h1>
       <p className="mt-1 max-w-3xl text-slate-600">{t("intro")}</p>
+
+      {debriefs > 0 && (
+        <Link href="/trainee/debrief" className="mt-6 block rounded-lg border border-emerald-300 bg-emerald-50 p-4 hover:bg-emerald-100">
+          <p className="font-semibold">{ta("debriefPageTitle")}</p>
+          <p className="text-sm text-slate-700">{ta("debriefReady")}</p>
+        </Link>
+      )}
 
       <section className="mt-6 rounded-lg border border-slate-200 bg-white p-5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t("scenario")}</h2>

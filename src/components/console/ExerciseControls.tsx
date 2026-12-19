@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ExerciseState } from "@/lib/feed";
@@ -32,6 +33,11 @@ export function ExerciseControls({ state, clock, refresh }: { state: ExerciseSta
           <button disabled={busy} onClick={() => confirm(t("confirmEnd")) && run(() => setExerciseStatus(id, "end"))} className={`${btn} border border-red-300 text-red-700`}>
             {t("end")}
           </button>
+        )}
+        {status !== "PLANNED" && (
+          <Link href={`/control/exercises/${id}/aar`} className={`${btn} ${status === "ENDED" ? "bg-slate-900 text-white" : "border border-slate-300"}`}>
+            {t("aar")}
+          </Link>
         )}
       </div>
       {status !== "ENDED" && (
